@@ -45,3 +45,7 @@ windows/dist/
 # Local
 .DS_Store
 *.log
+
+# setup.sh output
+.cache/
+Source/

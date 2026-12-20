@@ -1,6 +1,7 @@
 # d3d9metal - Direct3D 9 fixed-function subset on Metal (native macOS arm64 port).
 #   make          -> build/libd3d9metal.a
 #   make test     -> builds and runs the offscreen render tests (PNGs in tests/out/)
+#   make example  -> build/hello_d3d9, one triangle in a window (or --png out.png offscreen)
 #   make clean
 
 CXX      ?= clang++
@@ -50,6 +51,12 @@ $(BUILD)/latency_bench: tools/latency_bench.mm $(BUILD)/libd3d9metal.a | $(BUILD
 
 latency: $(BUILD)/latency_bench
 
+# smallest program on the layer: build/hello_d3d9 [--png out.png]
+$(BUILD)/hello_d3d9: examples/hello_d3d9.mm $(BUILD)/libd3d9metal.a | $(BUILD)
+	$(CXX) $(OBJCXXFLAGS) $< $(BUILD)/libd3d9metal.a $(FRAMEWORKS) -framework Cocoa -o $@
+
+example: $(BUILD)/hello_d3d9
+
 test: $(BUILD)/d3d9m_tests
 	./$(BUILD)/d3d9m_tests --out tests/out
 
@@ -68,4 +75,4 @@ wrapcheck:
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all clean test tests wrapcheck
+.PHONY: all clean test tests wrapcheck example
