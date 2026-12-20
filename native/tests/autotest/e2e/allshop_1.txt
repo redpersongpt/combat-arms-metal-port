@@ -1,0 +1,101 @@
+# shop_1_buy.txt - WP-LSHOP end-to-end, part 1 (run by shop_run.sh against cae-lobby with a fresh
+# state file, wallet = unlimited). Screen coordinates are those of the 1280x800 back buffer.
+#   login admin -> new character "ShopTester" -> server / channel -> lobby -> Shop
+#   Rental tab, Weapon > All (BR GP rentals): rent the first weapon (FAMAS, 1 day, GP) and equip it
+#   Shop tab, Weapon > All (BR NX products): buy the second weapon (Howa Type 89, 1 day, NX) -> inbox
+#   My Character > Inbox: activate the Howa Type 89; Inventory
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+# first login: no character yet (CAR_NAuth 0) -> nickname screen (CA_CHARCREATE)
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type ShopTester
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+# ---- Rental tab (opens first): category Weapon > All
+click 740 173
+sleep 1500
+move 760 273
+sleep 1500
+click 925 208
+sleep 3000
+click 895 86
+sleep 1500
+click 1120 87
+type Super-Magnum
+click 1197 86
+sleep 2000
+screenshot allshop_super.png
+click 1110 262
+sleep 1500
+screenshot allshop_super_selected.png
+click 1197 114
+sleep 1500
+screenshot allshop_super_buy.png
+click 590 551
+sleep 2500
+screenshot allshop_super_confirm.png
+click 650 480
+sleep 2500
+screenshot allshop_super_equipping.png
+click 593 480
+sleep 2500
+click 590 478
+sleep 3000
+screenshot allshop_super_equipped.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Tracker
+click 1197 86
+sleep 2000
+screenshot allshop_tracker.png
+click 853 666
+sleep 1000
+click 1197 114
+sleep 1500
+screenshot allshop_tracker_buy.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 2500
+click 590 478
+sleep 3000
+screenshot allshop_tracker_equipped.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Viper
+click 1197 86
+sleep 2500
+screenshot allshop_viper.png
+quit

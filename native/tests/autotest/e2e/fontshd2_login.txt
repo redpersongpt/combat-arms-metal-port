@@ -1,0 +1,9 @@
+# FONTS HD, second start (tests/autotest/e2e/run.sh fontshd): the client started again on the data of
+# fontshd_tour.txt comes up at 1728x1117 full screen (the saved profile): the HD login screen.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 2500
+expect-mode 1728 1117 fullscreen
+screenshot fontshd_login.png
+quit

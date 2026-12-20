@@ -1,0 +1,86 @@
+# TAG knife fight (One Man Army (TAG), 1 vs 4): the player stands where he spawned and lets the
+# Tracker Knife chasers reach him. The server logs every knife attack of a bot ("native TAG melee:
+# bot=.. weapon=354 attack=<right|left|unknown> anim=<the animation at the FIRE key> key=<time>/<length>ms
+# dist=.. range=.. damage=.. alt_instdamage=.. x<band scale> result=<hit|out-of-range|blocked>
+# target=.. hp=a->b armor=a->b"); run.sh checks that every attack is the knife's right click (the stab,
+# animation UKRFiS2), that stabs hit the player and that a hit deals the stab's damage (the Tracker
+# Knife's Alt_InstDamage 90, scale 1.0 in every Alt_Effectrange band). The view follows the nearest
+# bot (aim-ai, no fire) for close-ups right after a hit.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 4
+click 1251 169
+sleep 1000
+click 1120 246
+sleep 1000
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+expect-objects CAIObject 4 4 alive
+log-objects CAIObject
+sleep 2000
+screenshot tagknife_spawn.png
+# Junk Flea has a start point the bots never reach ((990 104 -322), a raised spot: a bot spawned there
+# stays, a player spawned there waits for nobody): the player is put on open ground first, where the
+# bots came to him in the development runs
+place player -248 43 -626
+sleep 500
+log-objects CAIObject
+# the player does not move or fire; the bots come to him (a stab kills him in two hits, he respawns
+# where the game puts him)
+timeout 240000
+expect-log native TAG melee: .*attack=right .*result=hit
+aim-ai 150
+screenshot tagknife_hit1.png
+expect-log native TAG melee: .*result=hit
+aim-ai 150
+screenshot tagknife_hit2.png
+# two stabs kill him: after his respawn he goes back onto the open ground
+expect-log CCBAPlayerObj::Respawn CFX_PLAYER_RESPAWN
+sleep 1000
+place player -248 43 -626
+expect-log native TAG melee: .*result=hit
+aim-ai 150
+screenshot tagknife_hit3.png
+log-objects CAIObject
+sleep 20000
+log-objects CAIObject
+screenshot tagknife_end.png
+quit

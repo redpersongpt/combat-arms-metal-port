@@ -1,0 +1,45 @@
+# Dead Vacation (fireteam_drop_wave.tmpl's part for this map). Its zombies (template
+# Normal_Infect_CFS of AIButes.txt, "Fireteam - Cabin Fever Summer": 9000 hit points, 7200 at
+# NORMAL) cannot be killed with the player's own weapons (log-ai-health: 20 s of M16A3 fire took
+# 2730 of the 7200 off the one it aimed at, and no zombie died). The world's start caption says so
+# (Colonel Coleman: special anti-infected weapons are on the table) and has eight of them on the
+# tables by the spawn (WeaponItem: Anti-Virus M590 SE, M590_SE_CFS, 650 per pellet; Double Barrel
+# P, Double_Barrel_P_CFS; the "?" marks of the minimap). The player
+# walks to the nearest M590 (goto-object, looking at it) and takes it with the activate key (E, the
+# profile's Activate binding: a weapon on the ground is picked up by activating it, PickupItem's
+# ActivatePickup); his M16A3 is left on the table in its place. Then the wave comes up and hits him
+# (expect-near, expect-hurt) and he shoots the spawned zombies (aim-ai "new": not the five
+# placeholder AI the world parks below the map, CAIHuman00..04 at y -7854; "stick": one target at
+# a time in the crowd): three kills, then on until an ammo box or a medikit lies there. Every drop
+# (RechagableItem: ammo, medikit; CGrenade: a live bomb) is reported.
+log-objects WeaponItem
+timeout 60000
+goto-object WeaponItem@M590 40000 70
+key e
+timeout 15000
+expect-objects WeaponItem@M16A3 1
+sleep 1500
+screenshot @MAP@_weapon.png
+log-objects WeaponItem
+# the first wave (AI spawned after the start)
+timeout 180000
+expect-objects CAIObject 1 alive @WAVE@
+log-objects CAIObject
+sleep 3000
+screenshot @MAP@_wave.png
+expect-near CAIObject 450
+log-health
+timeout 90000
+expect-hurt
+screenshot @MAP@_attack.png
+log-ai-health 4 new
+# from here on the standing player is kept alive (the GameControl's own CHARACTERGODMODE message, as
+# world triggers send it): a lone player on this 8-player COOP GMS dies within seconds
+server-trigger TDMGameControl CHARACTERGODMODE 1
+timeout 300000
+aim-ai 120000 fire 3 new stick watch RechagableItem watch CGrenade
+aim-ai 240000 fire new stick watch RechagableItem watch CGrenade until RechagableItem@NPC_DROP_ITEM
+screenshot @MAP@_drop.png
+log-objects RechagableItem
+log-ai-health 4 new
+log-health

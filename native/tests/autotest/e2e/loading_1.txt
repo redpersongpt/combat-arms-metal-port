@@ -1,0 +1,29 @@
+# The original dash figure stays animated while resources load, and Space makes it jump.
+# run.sh loading holds only the test worker for 3 s; normal startup has no added delay.
+timeout 120000
+expect-log CombatArms: loading animation begin
+sleep 100
+screenshot loading_run1.png
+sleep 180
+screenshot loading_run2.png
+key space down
+sleep 50
+key space up
+expect-log CombatArms: loading jump started
+sleep 180
+screenshot loading_jump1.png
+sleep 900
+key space
+expect-log CombatArms: loading jump started
+sleep 180
+screenshot loading_jump2.png
+wait-screen SCREEN_ID_LOGIN
+sleep 600
+screenshot loading_login.png
+diff-threshold 16
+expect-diff loading_run1.png loading_run2.png 84% 67% 16% 33% 1
+expect-color loading_run1.png 30% 35% 40% 30% c0c0c0 80 5000
+expect-color loading_run2.png 30% 35% 40% 30% c0c0c0 80 5000
+expect-color loading_jump1.png 30% 35% 40% 30% c0c0c0 80 5000
+expect-color loading_jump2.png 30% 35% 40% 30% c0c0c0 80 5000
+quit

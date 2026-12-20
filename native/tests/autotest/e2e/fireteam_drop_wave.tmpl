@@ -1,0 +1,28 @@
+# Fireteam map test, second part on a wave map (fireteam_map.tmpl comes first): the wave attacks -
+# an AI comes up to the player, who holds fire until it has hit him (expect-hurt: the health CShell's
+# HUD shows is below its maximum) - then the player shoots (aim-ai: look deltas and the left button,
+# no cheat): six kills, then on until an ammo box or a medikit lies there (AI.cpp
+# CAIObject::CreateBody: the brain's DropItem table; run.sh wants one reported after a kill). Every
+# drop (RechagableItem: ammo, medikit; CGrenade: a live bomb) is reported.
+# the first wave ("new": AI spawned after the start) or the world's AI (an objective map; its
+# fireteam_<map>.start, when there is one, has sent the triggers the player walks into first)
+timeout 180000
+expect-objects CAIObject 1 alive @WAVE@
+log-objects CAIObject
+sleep 3000
+screenshot @MAP@_wave.png
+expect-near CAIObject 450
+log-health
+timeout 90000
+expect-hurt
+screenshot @MAP@_attack.png
+# from here on the standing player is kept alive (the GameControl's own CHARACTERGODMODE message, as
+# world triggers send it): the drop hunt, the fast-forwarded waves and the ending are not cut short
+# by a death (a lone player on the 8-player COOP GMS of Dead Vacation dies within seconds)
+server-trigger TDMGameControl CHARACTERGODMODE 1
+timeout 300000
+aim-ai 240000 fire 6 watch RechagableItem watch CGrenade
+aim-ai 240000 fire watch RechagableItem watch CGrenade until RechagableItem@NPC_DROP_ITEM
+screenshot @MAP@_drop.png
+log-objects RechagableItem
+log-health

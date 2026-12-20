@@ -1,0 +1,169 @@
+# Grenade throw animation toggle (native_nade_anim.h; run.sh case_nadetoggle). M3's path to the
+# lobby, a TAG room (One Man Army (TAG), one bot, frozen so it stays away), the grenade (key 4) aimed
+# at open space, then three throws with screenshots at the same moments of each: the pin pull (150 ms
+# into the prefire animation), the start of the throw (40 ms into the fire animation, throws 1 and 2),
+# the throw (40 ms into the postfire animation: the arm swings through the view) and the grenade in
+# flight (it exists on the server and the view draws it):
+#   1. toggle off (the default): the normal animation, arms and grenade in hand
+#   2. key X -> "Grenade throw animation hidden": the pin pull as with the toggle off (arms and grenade
+#      in hand), then no arms and no grenade in hand from the throw on, the thrown grenade flies
+#   3. key X -> "Grenade throw animation shown": the normal animation again
+#   then key X once more (hidden), stored in the profile for nadetoggle2_restart.txt.
+# The client logs every animation of the thrown weapon as it starts with what the view shows of it
+# ("native nade anim: ani N prefire (... toggle=hidden view-model=invisible)"); log-client-models
+# lists what the first-person view draws (the player-view model of the hand, the flying grenade).
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+timeout 180000
+click 490 190
+wait-state GS_PLAYING
+sleep 1500
+log-objects CAIObject
+# the bot stays where it is (it would come at the player with its knife)
+server-trigger TDMGameControl AIFREEZE 1
+sleep 500
+key 4
+sleep 1500
+# away from walls: the player's own frag grenades hurt him
+face-open 6000 12
+sleep 1500
+screenshot nt_off_idle.png
+log-client-models
+timeout 8000
+# ---- 1. toggle off (default): the normal throw animation ----
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nt_off_pin.png
+log-client-models
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ fire
+sleep 40
+screenshot nt_off_fire.png
+log-client-models
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nt_off_throw.png
+log-client-models
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+screenshot nt_off_flight.png
+log-client-models
+sleep 1500
+log-objects CGrenade
+sleep 4000
+# ---- 2. key X: the throw animation hidden ----
+key x
+expect-log native nade anim: toggle message "Grenade throw animation hidden"
+sleep 1500
+screenshot nt_on_idle.png
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nt_on_pin.png
+log-client-models
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ fire
+sleep 40
+screenshot nt_on_fire.png
+log-client-models
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nt_on_throw.png
+log-client-models
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+screenshot nt_on_flight.png
+log-client-models
+sleep 1500
+log-objects CGrenade
+sleep 4000
+# ---- 3. key X again: the normal animation is back ----
+key x
+expect-log native nade anim: toggle message "Grenade throw animation shown"
+sleep 1500
+screenshot nt_off2_idle.png
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nt_off2_pin.png
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nt_off2_throw.png
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+screenshot nt_off2_flight.png
+log-client-models
+sleep 1500
+log-objects CGrenade
+sleep 4000
+# ---- key X: hidden again, stored in the profile for the restart (nadetoggle2_restart.txt) ----
+timeout 30000
+key x
+expect-log native nade anim: toggle message "Grenade throw animation hidden"
+sleep 1500
+screenshot nt_end.png
+# the image checks, in the hand region (lower right, above the weapon panel): the pin pull with the
+# toggle on looks like the same moment with it off (the arms and the grenade in hand are drawn; the
+# pin pull frames of two throws differ by a few percent, a hidden hand by about 16%); with it on the
+# hand region changes from the pin pull to the throw (the arms and the grenade are gone) and nothing
+# is drawn there from the start of the throw to its end (the region stays the same); 40 ms into the
+# fire animation (67 ms long) the normal animation has already moved the arm out of the view, so
+# that frame is the same with the toggle on and off; at the throw (postfire) the arm of the normal
+# animation swings through the right half of the view, not with the toggle on
+diff-threshold 16
+expect-diff nt_off_pin.png nt_on_pin.png 700 420 560 300 0 6
+expect-diff nt_off2_pin.png nt_on_pin.png 700 420 560 300 0 6
+expect-diff nt_on_pin.png nt_on_throw.png 700 420 560 300 10
+expect-diff nt_on_fire.png nt_on_throw.png 700 420 560 300 0 2
+expect-diff nt_off_fire.png nt_on_fire.png 700 0 580 720 0 2
+expect-diff nt_off_throw.png nt_on_throw.png 700 0 580 720 2
+expect-diff nt_off2_throw.png nt_on_throw.png 700 0 580 720 2
+quit

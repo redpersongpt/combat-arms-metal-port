@@ -1,0 +1,94 @@
+# PERF HD OMA (development): perfoma_twotowers.txt in the user's setting - 1728x1117 full screen.
+# M2's path at 1280x800 into the Game Lobby, then Option -> Graphic -> 1728x1117 + Full Screen -> OK
+# (as display_options.txt; only the test data clone's profile changes), then perfoma_twotowers.txt's
+# steps with every click scaled to 1728x1117 (the CA UI stretches x and y separately). The same
+# frameprof windows: omaidle omafight.
+# Generated from perfoma_twotowers.txt; run with tests/autotest/e2e/run.sh perfhdoma.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# ---- Option -> Graphic: 1728x1117, Full Screen, OK (the display_options.txt path) ----
+expect-mode 1280 800 windowed
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 675 161
+sleep 1000
+click 622 522
+sleep 2000
+expect-mode 1728 1117 windowed
+click 802 195
+sleep 1000
+click 797 1015
+sleep 3000
+expect-mode 1728 1117 fullscreen
+# ---- from here on the 1280x800 coordinates scaled to 1728x1117 ----
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army -> Map: Two Towers
+click 859 169
+sleep 2000
+click 996 394
+sleep 1000
+click 1057 475
+sleep 1000
+click 818 584
+sleep 1000
+click 1057 511
+sleep 1000
+move 898 713
+# (to the end of the list: Two Towers is then the 5th row from the bottom at any resolution)
+wheel -60
+sleep 1000
+click 810 853
+sleep 1000
+screenshot perfhdoma_room_popup.png
+click 795 747
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 8
+click 1689 236
+sleep 1000
+click 1512 443
+sleep 1000
+screenshot perfhdoma_waiting_room.png
+click 662 265
+timeout 180000
+expect-log Loaded world: Worlds2.TwoTowers\.dat
+wait-state GS_PLAYING
+sleep 8000
+screenshot perfhdoma_spawn.png
+log-objects CAIObject
+frameprof start perfhdoma_idle.csv 8 1000
+sleep 15000
+frameprof stop omaidle
+log-objects CAIObject
+frameprof start perfhdoma_fight.csv 8 1000
+aim-ai 15000 fire
+frameprof stop omafight
+log-objects CAIObject
+screenshot perfhdoma_end.png
+quit

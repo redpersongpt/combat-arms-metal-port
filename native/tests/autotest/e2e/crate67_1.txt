@@ -1,0 +1,46 @@
+# crate67_1.txt - the user's own error 67 (run.sh crate67): the stored character of a copy of the
+# user's lobby state (CA_E2E_STATE) logs in; its inbox holds, newest first, Name Background Change,
+# Custom Reticle Type 4 and two MYST-Eternal Gear cases bought before the cases without a table were
+# hidden. The third element (a MYST-Eternal Gear) is opened. The pre-fix lobby answers
+# ERR_STORE_ITEM_DB_USE_FAIL ("(67)"), the fixed one opens it (reward screen, prize product in the
+# inbox). Coordinates of the 1280x800 back buffer.
+timeout 180000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+click 896 88
+sleep 3000
+click 925 130
+sleep 2000
+screenshot crate67_01_inbox.png
+click 880 377
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate67_02_confirm.png
+click 590 511
+sleep 4500
+screenshot crate67_03_result.png
+click 650 480
+sleep 1500
+click 637 564
+sleep 2500
+screenshot crate67_04_inbox_after.png
+quit

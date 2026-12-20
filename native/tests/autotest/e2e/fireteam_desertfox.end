@@ -1,0 +1,36 @@
+# Desert Fox (DesertFox_SCP.GMS), HARD, an objective map (sectors captured one after the other): its
+# movies come from the world's own cinematic triggers, sent here directly (the objectives are not
+# played): S1_Cine_Trg (after sector 2 is captured; PLAYCINEMA DesertFoxMove1, DesertFox_Sector1.bik),
+# S4_Cine_Trg (sector 4; DesertFoxMove2, DesertFox_Sector4.bik), Ending_Cine_Trg (the last timer;
+# DesertFoxMove3, DesertFox_Ending.bik, MISSIONCOMPLETE 5 s later), then the result screen.
+timeout 60000
+server-trigger S1_Cine_Trg unlock
+server-trigger S1_Cine_Trg trigger
+expect-log binkw32: .*DesertFox_Sector1\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME; S1_Cine_Trg ends
+# the player's CHARACTERGODMODE 10 s after it began: on again)
+sleep 12000
+server-trigger TDMGameControl CHARACTERGODMODE 1
+sleep 8000
+server-trigger S4_Cine_Trg unlock
+server-trigger S4_Cine_Trg trigger
+timeout 60000
+expect-log binkw32: .*DesertFox_Sector4\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema2.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME)
+sleep 20000
+server-trigger Ending_Cine_Trg unlock
+server-trigger Ending_Cine_Trg trigger
+timeout 60000
+expect-log binkw32: .*DesertFox_Ending\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema3.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

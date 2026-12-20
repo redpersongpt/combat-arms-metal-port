@@ -1,0 +1,229 @@
+# items_1.txt - the items the user named, in the in-game shop (run.sh items): search results of
+# Super-Magnum / Black-Magnum (Magnum), Tracker Knife, Tiger Stripe / Tiger Strider (Tiger), Recon Vest
+# (three pages), weapons that come only from cases in the BR shop (Gold-Plated, Black Dragon, Guitar
+# Gun), Player Name Color Change and Name Background Change; then the two NX function items bought,
+# activated from My Character > Inbox and used: Name Background Change (Gold Plate, Red-White
+# outline) and Player Name Color Change (the fourth colour). Coordinates of the 1280x800 back
+# buffer; the popups' from their XML layouts (XML.rez, 1024x768 scaled by 1.25 x 1.0417).
+timeout 180000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type ItemTester
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+click 895 86
+sleep 2000
+click 1120 87
+type Magnum
+click 1197 86
+sleep 2500
+screenshot items_01_magnum.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Tracker
+click 1197 86
+sleep 2500
+screenshot items_02_tracker.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Tiger
+click 1197 86
+sleep 2500
+screenshot items_03_tiger.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Recon Vest
+click 1197 86
+sleep 2500
+screenshot items_04_recon_vest.png
+move 980 450
+wheel -6
+sleep 1500
+screenshot items_05_recon_vest_more.png
+wheel -6
+sleep 1500
+screenshot items_06_recon_vest_more2.png
+wheel 20
+sleep 1000
+move 1000 760
+sleep 500
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Gold-Plated
+click 1197 86
+sleep 2500
+screenshot items_07_gold_plated.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Black Dragon
+click 1197 86
+sleep 2500
+screenshot items_08_black_dragon.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Guitar Gun
+click 1197 86
+sleep 2500
+screenshot items_09_guitar_gun.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Name Color
+click 1197 86
+sleep 2500
+screenshot items_10_name_color.png
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Name Background
+click 1197 86
+sleep 2500
+screenshot items_11_name_background.png
+# ---- Player Name Color Change: the right card ("Clan Name Color Change" is the left one)
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Name Color
+click 1197 86
+sleep 2500
+click 1110 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot items_20_buy_name_color.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot items_21_bought_name_color.png
+click 650 480
+sleep 2000
+# ---- Name Background Change ("Nickname Background Item" in the client)
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Name Background
+click 1197 86
+sleep 2500
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot items_22_buy_name_background.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot items_23_bought_name_background.png
+click 650 480
+sleep 2000
+# ---- My Character > Inbox: the newest first (Name Background Change)
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot items_30_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+click 590 511
+sleep 4000
+screenshot items_31_name_background_popup.png
+# background Gold Plate, outline Red-White, OK, then the confirmation's OK
+click 465 390
+sleep 1000
+click 795 390
+sleep 1500
+screenshot items_32_name_background_selected.png
+click 558 628
+sleep 2500
+screenshot items_33_name_background_confirm.png
+click 591 520
+sleep 3500
+screenshot items_34_name_background_used.png
+# the "Congratulations! Selected image has been successfully applied." notice
+click 650 480
+sleep 2000
+# ---- the colour item (now the first inbox element)
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+click 590 511
+sleep 4000
+screenshot items_40_name_color_popup.png
+click 603 427
+sleep 1500
+screenshot items_41_name_color_selected.png
+click 589 561
+sleep 2500
+screenshot items_42_name_color_confirm.png
+click 593 480
+sleep 3500
+screenshot items_43_name_color_used.png
+click 650 480
+sleep 2000
+screenshot items_43b_after_notice.png
+# ---- the name with its colour and background: inventory, then the lobby
+click 782 88
+sleep 3000
+screenshot items_44_inventory.png
+click 643 35
+wait-screen ScreenMapList
+sleep 4000
+screenshot items_45_lobby.png
+quit

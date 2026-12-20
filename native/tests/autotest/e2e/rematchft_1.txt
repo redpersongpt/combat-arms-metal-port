@@ -1,0 +1,132 @@
+# Rematch in Fireteam (SCOP), mode 18, Cabin Fever on NORMAL (run.sh rematchft): match 1 left with
+# Esc -> Return To Lobby -> Yes (CL_SINGLE_PLAY_END end_state 0), match 2 played through as in
+# ftendn_cabinfever.txt (aim-ai kills the 10 waves and collects the drops; the ending trigger's
+# MISSIONCOMPLETE: OBJECTPLAY -> OBJECTPREEND -> MissionEnd -> MID_SINGLEPlAY_RESULT ->
+# CL_SINGLE_PLAY_END end_state 1), the result screen (the lobby's CLR_SinglePlayEnd), back in the
+# waiting room, match 3 starts.
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+timeout 120000
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: Fireteam, Map: Cabin Fever, Difficulty: NORMAL
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot rematchft_modes.png
+click 585 398
+sleep 1000
+click 783 366
+sleep 1000
+click 597 407
+sleep 1000
+click 783 392
+sleep 1000
+click 597 415
+sleep 1000
+screenshot rematchft_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+screenshot rematchft_waiting_room.png
+# match 1
+log rematch: match 1 start
+click 490 190
+timeout 240000
+expect-log COOP STATE : GAMESTART
+wait-state GS_PLAYING
+sleep 6000
+screenshot rematchft_match1.png
+log rematch: match 1 esc exit
+key escape
+sleep 1500
+screenshot rematchft_exit_menu1.png
+click 640 379
+sleep 2000
+screenshot rematchft_exit_confirm1.png
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchft_back_in_room1.png
+# match 2: played through
+log rematch: match 2 start
+click 490 190
+expect-log COOP STATE : GAMESTART
+wait-state GS_PLAYING
+sleep 6000
+screenshot rematchft_match2.png
+log rematch: match 2 played to its end
+# in pieces of 150 s with a key press between them: aim-ai only turns the view and clicks, and
+# CCBAPlayerMgr kicks a player without key input for 300 s (rematchidle); once the mission has
+# ended and the result screen is up the remaining pieces stop at once (the game is no longer
+# playing), then the mission's end is looked up in the log
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+aim-ai 150000 fire watch CGrenade collect RechagableItem
+key r
+timeout 60000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+timeout 300000
+wait-screen RESULT
+sleep 4000
+screenshot rematchft_result.png
+sleep 4000
+screenshot rematchft_result2.png
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchft_back_in_room2.png
+# match 3
+log rematch: match 3 start
+click 490 190
+timeout 240000
+expect-log COOP STATE : GAMESTART
+wait-state GS_PLAYING
+sleep 6000
+screenshot rematchft_match3.png
+quit

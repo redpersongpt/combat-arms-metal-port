@@ -1,0 +1,17 @@
+# Desert Thunder (Sandhog_CP1), HARD, an objective map (the C4 at the end): its end comes from the
+# world's own trigger, sent here directly (the objectives are not played): Ending_Controller (what
+# Finish_Level, the planted C4's ActivateTrigger, sends): AIFREEZE, the in-engine end camera
+# (End_Camera, Camera0), the door explosion, MISSIONCOMPLETE 26 s later, the result screen. No Bink
+# movie.
+timeout 60000
+server-trigger Ending_Controller trigger
+sleep 8000
+screenshot @MAP@_cinema1.png
+sleep 8000
+screenshot @MAP@_cinema2.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

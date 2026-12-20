@@ -1,0 +1,73 @@
+# Fireteam map test, first part (template; run.sh "fireteam" writes one script per map from this,
+# fireteam_drop_<wave|world>.tmpl and fireteam_<map>.end, with @MAP@ / @MAPNAME@ / @DIFF@ / @WAVE@
+# replaced): M3's path, then Create Room -> Single Player (Play Alone) -> Fireteam -> the map ->
+# the difficulty, every row picked by its text (click-text: the mode list gained One Man Army and
+# TAG rows, the map list holds all nine Fireteam maps); the map list's rows are logged (log-ui-text).
+# Then the room is started: the world loads, the player respawns, CShell's game state goes to
+# GS_PLAYING and the first wave spawns (AI objects that did not exist at the start; the objective
+# maps Desert Thunder, Desert Fox, NEMEXIS HQ and NEMEXIS Labs have no AISpawnTable in their GMS,
+# their AI comes from the world's triggers on the way to the objectives: there @WAVE@ is empty and
+# the living AI the world holds is checked).
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+timeout 120000
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: Fireteam
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+# the map list (every Fireteam map; its rows logged), then this map
+click 783 366
+sleep 1000
+screenshot @MAP@_maplist.png
+log-ui-text
+click-text @MAPNAME@
+sleep 1000
+# the difficulty
+click 783 392
+sleep 1000
+click-text @DIFF@
+sleep 1000
+screenshot @MAP@_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+screenshot @MAP@_waiting_room.png
+click 490 190
+timeout 300000
+expect-log COOP STATE : GAMESTART
+# the AI the world itself holds (not a wave)
+mark-objects CAIObject
+expect-log CBAPlayerObj::Respawn : MacSoldier
+wait-state GS_PLAYING
+sleep 6000
+screenshot @MAP@_spawn.png

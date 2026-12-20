@@ -1,0 +1,4 @@
+build/
+cae-lobby
+*.log
+__pycache__/

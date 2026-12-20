@@ -1,0 +1,109 @@
+# FONTS HD (development): fonts_tour.txt in the user's setting, 1728x1117 full screen. M2's path at
+# 1280x800 into the Game Lobby, Option -> Graphic -> 1728x1117 + Full Screen -> OK (perfhd_fire.txt;
+# the profile is changed in the test data clone only), then the lobby, the shop catalogue, create
+# room, waiting room and Cabin Fever (HUD, scoreboard, chat) with the 1280x800 clicks scaled to
+# 1728x1117 (x 1.35, y 1.39625: the CA UI stretches x and y separately). The HD login screen is the
+# next start on the same data (fontshd2_login.txt). Run with tests/autotest/e2e/run.sh fontshd.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# ---- Option -> Graphic: 1728x1117, Full Screen, OK ----
+expect-mode 1280 800 windowed
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 675 161
+sleep 1000
+click 622 522
+sleep 2000
+expect-mode 1728 1117 windowed
+click 802 195
+sleep 1000
+click 797 1015
+sleep 3000
+expect-mode 1728 1117 fullscreen
+move 864 1103
+sleep 1000
+screenshot fontshd_lobby.png
+# ---- shop: Weapon > All of the Rental tab
+click 1222 49
+wait-screen ScreenGunSmith
+sleep 3000
+click 1357 300
+sleep 4000
+click 999 242
+sleep 1500
+move 1026 381
+sleep 1500
+click 1249 290
+sleep 3000
+move 864 1103
+sleep 500
+screenshot fontshd_shop.png
+# ---- back to the Game Lobby, Create Room -> Single Player -> Fireteam -> Cabin Fever
+click 868 52
+wait-screen ScreenMapList
+sleep 3000
+click 859 169
+sleep 2000
+click 996 394
+sleep 1000
+click 1057 475
+sleep 1000
+click 790 556
+sleep 1000
+click 1057 511
+sleep 1000
+click 806 570
+sleep 1000
+screenshot fontshd_create_room.png
+click 795 747
+wait-screen ScreenWaitingRoom
+sleep 4000
+screenshot fontshd_waiting_room.png
+click 662 265
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 1500
+screenshot fontshd_hud_title.png
+sleep 6000
+screenshot fontshd_hud.png
+key tab down
+sleep 1000
+screenshot fontshd_scoreboard.png
+key tab up
+sleep 500
+key return
+sleep 500
+type Hello from the Mac 0123456789
+sleep 300
+screenshot fontshd_chat_typing.png
+key return
+sleep 800
+screenshot fontshd_chat.png
+quit cmd-q

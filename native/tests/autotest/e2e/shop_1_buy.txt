@@ -1,0 +1,106 @@
+# shop_1_buy.txt - WP-LSHOP end-to-end, part 1 (run by shop_run.sh against cae-lobby with a fresh
+# state file, wallet = unlimited). Screen coordinates are those of the 1280x800 back buffer.
+#   login admin -> new character "ShopTester" -> server / channel -> lobby -> Shop
+#   Rental tab, Weapon > All (BR GP rentals): rent the first weapon (FAMAS, 1 day, GP) and equip it
+#   Shop tab, Weapon > All (BR NX products): buy the second weapon (Howa Type 89, 1 day, NX) -> inbox
+#   My Character > Inbox: activate the Howa Type 89; Inventory
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+# first login: no character yet (CAR_NAuth 0) -> nickname screen (CA_CHARCREATE)
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type ShopTester
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+# ---- Rental tab (opens first): category Weapon > All
+click 740 173
+sleep 1500
+move 760 273
+sleep 1500
+click 925 208
+sleep 3000
+screenshot shop_01_gp_catalogue.png
+click 850 240
+sleep 1500
+click 1200 115
+sleep 2500
+screenshot shop_02_gp_rent_box.png
+# Rent box OK -> "Rental Successful" OK -> "equip now?" Equip -> Equip Slot: Weapon Slot OK
+click 590 551
+sleep 3000
+screenshot shop_03_gp_rented.png
+click 650 480
+sleep 2500
+click 593 480
+sleep 2500
+click 590 478
+sleep 3000
+screenshot shop_04_gp_equipped.png
+# ---- Shop tab (NX): category Weapon > All
+click 895 88
+sleep 3000
+click 740 173
+sleep 1500
+move 760 295
+sleep 1500
+click 925 208
+sleep 3000
+screenshot shop_05_nx_catalogue.png
+click 1110 240
+sleep 1500
+click 1200 115
+sleep 2500
+screenshot shop_06_nx_buy_box.png
+# Weapon Purchase OK -> "You have chosen to buy..." OK -> "non-refundable" Yes -> "Shop Item Purchased"
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot shop_07_nx_bought.png
+click 650 480
+sleep 2000
+# ---- My Character > Inbox: view by individuals, first product -> Activate -> Yes
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+click 896 88
+sleep 3000
+click 925 130
+sleep 2000
+click 880 210
+sleep 1500
+screenshot shop_08_inbox.png
+click 1188 119
+sleep 2500
+click 590 511
+sleep 3000
+click 782 88
+sleep 3000
+screenshot shop_09_inventory.png

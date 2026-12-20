@@ -1,0 +1,7 @@
+# NEMEXIS HQ: the world holds only three placeholder AI parked out of the way (CAIHuman00..02);
+# sector 1's AI comes from the touch triggers the player walks through from the spawn. Sent here
+# directly, as the player would touch them: S1_TchTri00 (Tig_Guard00, Tig_Patrol00, the captions),
+# S1_TchTri01 (Tig_Patrol01), S1_TchTri03 (Tig_Guard01, Tig_Guard02).
+server-trigger S1_TchTri00 trigger
+server-trigger S1_TchTri01 trigger
+server-trigger S1_TchTri03 trigger

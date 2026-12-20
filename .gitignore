@@ -1,0 +1,47 @@
+# Game files: bring your own, never commit them
+Source/
+Services/
+DB/
+DB2/
+CAE/
+MacPort/Client/
+MacPort/cae-lobby/data/
+native/patches/
+*.rez
+*.REZ
+*.ltb
+*.LTB
+*.dtx
+*.DTX
+*.bak
+*.exe
+*.dll
+*.asi
+*.flt
+*.bik
+
+# Twofish/Blowfish code shipped with the game
+MacPort/tools/cafish/cryptmgr_twofish_impl.*
+MacPort/tools/profilecrypt/blowfish.cpp
+
+# Build output
+build/
+dist/
+*.o
+*.a
+*.dmg
+__pycache__/
+native/viewer/caviewer
+native/viewer/samples/
+native/d3d9metal/tests/out/
+MacPort/cae-lobby/cae-lobby
+MacPort/tools/cafish/cafish
+MacPort/tools/profilecrypt/profilecrypt
+MacPort/tools/ltb/samples/*.glb
+windows/vendor/
+windows/build/
+windows/dist/
+
+# Local
+.DS_Store
+*.log

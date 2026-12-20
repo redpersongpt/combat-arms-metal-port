@@ -1,0 +1,160 @@
+# Ground speeds of the player and of a TAG bot (native_bot_speed.h; run.sh case_botspeed). TAG on Junk
+# Flea with one bot (knife only, the TAG outfit), first held far away (hold-bots) while the player
+# (the knife in hand too: key 3)
+# walks (the Walk key held with W), runs (W) and sprints (Shift + W, until the SP bar is empty and
+# after it) on open ground, each leg turned toward the most free room (face-open); bottrack every
+# 50 ms (player rows: horizontal speed vh). Then the bot is let go and chases the standing player
+# (sprint while far, run near), the player runs away from it (W) and sprints away (Shift + W), and
+# the bot catches up; bottrack of both, the bot's trace (CA_BOT_TRACE=1: bottrace.csv with its
+# animations, "native bot speed:" lines with each gait change), screenshots from the player's view
+# turned onto the bot (aim-ai) while it sprints and while it runs.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> One Man Army (TAG) -> Junk Flea (the default map)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+screenshot bs_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+click 1120 193
+sleep 1000
+screenshot bs_waiting_room.png
+click 490 190
+timeout 300000
+wait-state GS_PLAYING
+expect-objects CAIObject 1 alive
+server-trigger TDMGameControl CHARACTERGODMODE 1
+place bot -908 -188 -572
+hold-bots on
+place player -140 52 -332
+sleep 2500
+key 3
+sleep 1200
+console rangebind "##keyboard" "##56" 0 0 "Speed"
+log-physics
+log-objects CAIObject
+bottrack start bs_player.csv 50 player-only
+face-open 700
+log bs-walk-alt
+key alt down
+key w down
+sleep 1800
+key w up
+key alt up
+sleep 800
+face-open 700
+log bs-walk-z
+key z down
+key w down
+sleep 1800
+key w up
+key z up
+sleep 800
+place player -140 52 -332
+sleep 800
+face-open 700
+log bs-run
+key w down
+sleep 2500
+key w up
+sleep 800
+place player -140 52 -332
+sleep 800
+face-open 700
+log bs-sprint
+key shift down
+key w down
+sleep 2500
+key w up
+face-open 700
+key w down
+sleep 2500
+key w up
+face-open 700
+key w down
+sleep 2500
+key w up
+face-open 700
+key w down
+sleep 2500
+key w up
+key shift up
+log bs-sprint-end
+sleep 800
+bottrack stop player
+place player -140 52 -332
+sleep 6000
+log bs-chase
+hold-bots on -20 0 -800 feet
+sleep 800
+bottrack start bs_chase.csv 50 player-only
+hold-bots off
+aim-ai 1200
+screenshot bs_chase_1.png
+aim-ai 1200
+screenshot bs_chase_2.png
+aim-ai 1200
+screenshot bs_chase_3.png
+aim-ai 1200
+screenshot bs_chase_4.png
+timeout 30000
+expect-near CAIObject 120
+log bs-near
+screenshot bs_near.png
+log bs-flee-run
+face-open 400
+key w down
+sleep 4000
+key w up
+log bs-flee-run-end
+aim-ai 800
+screenshot bs_flee_1.png
+log bs-flee-sprint
+face-open 400
+key shift down
+key w down
+sleep 3000
+key w up
+key shift up
+log bs-flee-sprint-end
+aim-ai 800
+screenshot bs_flee_2.png
+aim-ai 1500
+screenshot bs_flee_3.png
+log bs-end
+bottrack stop chase
+quit

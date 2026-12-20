@@ -1,0 +1,41 @@
+# Fireteam map test, second part on an objective map (fireteam_map.tmpl and the map's .start come
+# first): its AI waits along the way to the objectives, not at the spawn (2000-4000 units off on
+# NEMEXIS HQ). First 30 s of aim-ai on what comes into sight, firing only within 1500 units ("range":
+# shots from across the map do not reach, and such a round once used up the whole magazine and
+# reserve without a hit); then the player is put 250 units from the nearest spawned AI (goto-ai, a
+# development stand-in for walking up to it), who holds fire until it has hit him (expect-hurt),
+# then fights with aim-ai (look deltas and the left button; optional goto-ai again twice, skipped when every spawned AI is dead) on the AI spawned
+# since the start ("new": not the world's placeholder AI), staying on one target while it is in
+# sight ("stick": the shots do not spread over a group) and walking over the ammo boxes and
+# medikits the kills drop when no AI is in sight ("collect": the magazine is refilled as a player
+# would). Every drop of the kills (AI.cpp CAIObject::CreateBody: the brain's DropItem table;
+# RechagableItem: ammo, medikit; CGrenade: a live bomb) is reported; run.sh wants an ammo box or a
+# medikit among them (a drop does not stay: picked up, blown away, its lifetime). The fights take
+# 3 x 60 s, so the mission runs well over the lobby's 180 s minimum before the map's ending.
+# the first wave ("new": AI spawned after the start) or the world's AI (an objective map; its
+# fireteam_<map>.start, when there is one, has sent the triggers the player walks into first)
+timeout 180000
+expect-objects CAIObject 1 alive @WAVE@
+log-objects CAIObject
+sleep 3000
+screenshot @MAP@_wave.png
+timeout 120000
+aim-ai 30000 fire new stick range 1500 watch RechagableItem watch CGrenade
+goto-ai 250
+timeout 60000
+expect-hurt
+screenshot @MAP@_attack.png
+# from here on the player, put next to the spawned AI, is kept alive (the GameControl's own
+# CHARACTERGODMODE message, as world triggers send it)
+server-trigger TDMGameControl CHARACTERGODMODE 1
+timeout 120000
+aim-ai 60000 fire new stick watch RechagableItem watch CGrenade collect RechagableItem@NPC_DROP_ITEM
+goto-ai 250 soft
+sleep 1500
+aim-ai 60000 fire new stick watch RechagableItem watch CGrenade collect RechagableItem@NPC_DROP_ITEM
+goto-ai 250 soft
+sleep 1500
+aim-ai 60000 fire new stick watch RechagableItem watch CGrenade collect RechagableItem@NPC_DROP_ITEM
+screenshot @MAP@_drop.png
+log-objects RechagableItem
+log-health

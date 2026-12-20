@@ -1,0 +1,141 @@
+# TAG weapon rules (One Man Army (TAG), mode 22): the bots carry only the knife, the player keeps
+# every weapon. M3's path to the lobby, a TAG room (default: one bot), then in the match:
+# primary selected and fired at the incoming bot (until it dies), secondary selected and fired, the grenade
+# selected and thrown four times (the count must not drop: TAG grenades and bombs are
+# unlimited), the knife selected and swung. The client logs every select / fire with the
+# weapon's class and the ammo left ("native TAG player select|fire: ..."); the server logs
+# each bot's real loadout when it spawns ("native TAG loadout: bot=... weapons=[...] others=0") and
+# each knife hit; log-objects CHHWeaponModel lists every hand-held weapon model in the world.
+# run.sh case_tagweapons checks the log lines.
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot tag_modes.png
+click 606 362
+sleep 1000
+screenshot tag_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+screenshot tag_waiting_room.png
+timeout 180000
+click 490 190
+wait-state GS_PLAYING
+sleep 1500
+screenshot tw_spawn.png
+log-objects CAIObject
+log-objects CHHWeaponModel
+# primary: select and fire at the bot that runs at the player until it is down (it respawns 7 s later
+# far away: the rest runs before it is back)
+key 1
+sleep 1000
+screenshot tw_primary.png
+aim-ai 10000 fire 1
+sleep 300
+screenshot tw_primary_fired.png
+log-objects CHHWeaponModel
+# secondary
+key 2
+sleep 1200
+screenshot tw_secondary.png
+mousedown 640 400
+sleep 150
+mouseup 640 400
+sleep 350
+mousedown 640 400
+sleep 150
+mouseup 640 400
+sleep 350
+mousedown 640 400
+sleep 150
+mouseup 640 400
+sleep 500
+screenshot tw_secondary_fired.png
+log-objects CHHWeaponModel
+# grenades: four throws; each one puts a new CGrenade into the server world and the count stays
+# (the bots chase well enough to stab him down before the last throw: this test is about the
+# player's weapons, so from here he takes no damage; sent this late, the spawn no longer resets it)
+server-trigger player CANDAMAGE 0
+key 4
+sleep 1200
+# away from walls: the player's own frag grenades hurt him (as in the original)
+face-open 6000 12
+screenshot tw_grenade.png
+log-objects CHHWeaponModel
+timeout 8000
+mark-objects CGrenade
+mousedown 640 400
+sleep 250
+mouseup 640 400
+expect-objects CGrenade 1 new
+sleep 300
+screenshot tw_grenade1.png
+sleep 1000
+mark-objects CGrenade
+mousedown 640 400
+sleep 250
+mouseup 640 400
+expect-objects CGrenade 1 new
+sleep 300
+screenshot tw_grenade2.png
+sleep 1000
+mark-objects CGrenade
+mousedown 640 400
+sleep 250
+mouseup 640 400
+expect-objects CGrenade 1 new
+sleep 300
+screenshot tw_grenade3.png
+sleep 1000
+mark-objects CGrenade
+mousedown 640 400
+sleep 250
+mouseup 640 400
+expect-objects CGrenade 1 new
+sleep 300
+screenshot tw_grenade4.png
+sleep 1000
+timeout 180000
+# knife
+key 3
+sleep 1200
+screenshot tw_knife.png
+click 640 400
+sleep 800
+log-objects CHHWeaponModel
+log-objects CAIObject
+sleep 6000
+log-objects CHHWeaponModel
+screenshot tw_end.png
+quit

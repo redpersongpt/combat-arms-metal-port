@@ -1,0 +1,112 @@
+# Raised spots of Junk Flea (map id 2) for the parkour battery (run.sh parkourbattery, parkourbattery.py).
+# Found with dump-heights and find-perch dumps (jumps up to 54 with a crouch, gap jumps, the player's
+# box), each one proven by the player himself in every battery run (walk-perch with the keys).
+#   spot   <id> <x y z: the spot, feet> <sx sy sz: the route's start on the ground, feet> <max jump> <flags> <description>
+#   follow <id> <x y z: the last spot> <sx sy sz: start> <max jump> <flags> <description>
+#   via    <id> <x y z>     a point on the way (feet): the route is planned and walked part by part through them
+#   release <id> <x y z>    where the bot waits (feet, open ground; trial k uses the k-th, in turn)
+# flags: "-" or a comma list: gaps (gap jumps may be planned), climb (no walking off ledges deeper than
+# 30: a lower ledge is jumped onto across its gap), release=<k> (follow: the bot let go as
+# the player starts leg k of his walk)
+
+spot S1 -548 40 700  -428 0 652  54 -  concrete base of a tank on the west side, one jump of 39
+release S1 -596 -3 -140
+release S1 220 0 1012
+release S1 100 -2 292
+
+spot S2 -260 52 -1700  -140 0 -1604  54 -  stacked crates in the south-west building, one crouch jump
+release S2 -476 -3 -956
+release S2 172 0 -2132
+release S2 388 0 -1484
+
+spot S3 172 89 -1580  52 0 -1700  54 -  crate stack in the south building, two jumps up (44, then 45)
+release S3 -596 4 -1292
+release S3 1012 0 -1628
+release S3 340 5 -1004
+
+spot S4 -452 107 4  -188 2 268  54 gaps  top of the armoured vehicle west of the scaffold: stairs, the walkway, a gap jump down onto the block next to it, a walk
+via S4 220 178 268
+via S4 220 178 172
+release S4 -548 -2 -836
+release S4 -380 0 628
+release S4 172 2 -68
+
+spot S5 484 84 244  -188 2 268  54 gaps  bed of the military truck east of the scaffold: stairs, the walkway, a gap jump down 94
+release S5 -140 0 -332
+release S5 868 0 724
+release S5 -140 4 820
+
+spot S6 -308 122 60  -188 2 268  54 gaps  block top west of the scaffold: stairs, the walkway, a gap jump down 56
+via S6 220 178 268
+via S6 220 178 172
+release S6 -20 -2 -524
+release S6 -476 0 700
+release S6 316 -4 292
+
+spot S7 -332 193 412  -188 2 268  54 gaps  platform north-west of the scaffold: stairs, the walkway, a gap jump up 15
+via S7 220 178 268
+via S7 220 178 172
+release S7 -140 0 -332
+release S7 -476 3 1036
+release S7 484 3 604
+
+spot S8 316 236 -1364  244 0 -2156  54 gaps  top of the tall shelving in the south warehouse: stairs to the gallery, a gap jump up 18 onto it
+release S8 -380 0 -1436
+release S8 892 2 -1124
+release S8 436 0 -1964
+
+spot S9 -92 204 -1292  244 0 -2156  54 gaps  second shelving top in the south warehouse: the gallery, two gap jumps (onto the first shelving, across to the second)
+release S9 -548 -2 -836
+release S9 340 0 -1724
+release S9 172 1 -644
+
+# (not in the battery: the player gets stuck on the ramp at 1032 80 -332, so it is not proven)
+# spot S10 1228 257 100  844 0 -236  54 gaps  roof of the east structure, a ramp up, one jump of 54 at the end
+# release S10 436 -1 -20
+# release S10 868 0 724
+# release S10 652 2 -524
+
+spot S11 412 52 748  292 0 844  54 -  box by the north building's roll-up door, 52 high: a step of 36, then 16 (walked up, no jump needed)
+release S11 -140 -0 244
+release S11 844 0 316
+release S11 -116 3 1036
+
+# (not in the battery: a walk up the sloped roof, no jump needed, and the player gets stuck on it at
+# 273 223 838; placed on the top he does not stay there)
+# spot S12 388 296 1036  436 0 868  54 -  upper roof of the north building: stairs to its lower roof, one jump of 48
+# via S12 196 0 1060
+# release S12 -404 0 748
+# release S12 868 0 676
+# release S12 292 -4 364
+
+# Container tops (the user's main example). On Junk Flea no container top is a jump of 54 or less above a
+# box that stands on the ground (find-perch from the ground finds no way onto them that way); these are the
+# ones the player gets onto with jumps: gap jumps down from the walkways, and a crouch jump up from a box.
+# K1, K3, K4 start at the foot of the south walkway's stairs (from the west the player is caught on their side).
+spot K1 80 121 -296  292 5 -1004  54 gaps,climb  container top south of the scaffold: up the south walkway's stairs, along the walkway, a gap jump down 12 onto it
+release K1 504 -1 56
+release K1 -328 -2 -984
+release K1 216 -3 -1080
+
+spot K2 -248 122 80  -188 2 268  54 gaps,climb  rusty container west of the scaffold: the scaffold's stairs, the walkway, a gap jump down 56 onto it
+via K2 220 178 268
+via K2 220 178 172
+release K2 456 -2 72
+release K2 -616 -2 -568
+release K2 -136 -3 -504
+
+spot K3 568 135 -760  292 5 -1004  56 gaps  container top by the south walkway: off the walkway onto a box (81 high), a crouch jump of 54 up onto the container
+via K3 508 81 -812
+release K3 680 3 -120
+release K3 -40 -4 -536
+release K3 -40 0 -984
+
+spot K4 192 124 -560  292 5 -1004  54 gaps,climb  top of the big ammunition crate by the south walkway: the walkway, a gap jump down 54 onto it
+release K4 648 2 -168
+release K4 -520 -4 -824
+release K4 -136 1 -1128
+
+follow F1 76 121 -308  292 5 -1004  54 gaps,climb,release=1  up the south walkway's stairs, a gap jump down onto a container, a gap jump down onto a box, a crouch jump up onto the next container
+via F1 196 124 -548
+via F1 4 70 -332
+release F1 292 3 -1196

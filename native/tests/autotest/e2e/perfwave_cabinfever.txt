@@ -1,0 +1,89 @@
+# PERFWAVE (development): frame times of the server side of a Fireteam round in Cabin Fever, without
+# shooting: the in-process server creating a wave of AI and every AI of it dying at once. M3's path
+# into the map (as perf_fire.txt), then "frameprof" windows (host_frameprof.cpp; the main thread
+# runs the server too, so its spawns and deaths are in these frames):
+#   wave1     the first wave comes in (CCooperativeMissionMgr::RandomSpawnAI: AI objects, their
+#             models, attachments and weapons, server and client side)
+#   allkill1  every AI of it dies at once (the GameControl's AIALLKILL trigger, sent by the
+#             in-process server: server-trigger): death, body, the first zombie explosions
+#   wave2     the 30 s after it (the next wave; its first AI may come in the frame the last one died)
+#   allkill2  the same again (the window ends before the round's result screen)
+# Each window ends with "frameprof: <name>: N frames ... median, p90, p99, p99.9, max ...".
+# Run with tests/autotest/e2e/run.sh perfwave.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 585 398
+sleep 1000
+click 783 366
+sleep 1000
+click 597 408
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 3000
+screenshot perfwave_spawn.png
+# ---- wave1: the first wave comes in (sampled every 2 ms: the wait can be long) ----
+mark-objects CAIObject
+frameprof start perfwave_wave1.csv 8 2000
+timeout 90000
+expect-objects CAIObject 1 alive new
+sleep 10000
+frameprof stop wave1
+timeout 120000
+log-objects CAIObject
+screenshot perfwave_wave1.png
+# ---- allkill1: every AI dies ----
+frameprof start perfwave_allkill1.csv 8 1000
+sleep 500
+server-trigger TDMGameControl AIALLKILL
+sleep 4000
+frameprof stop allkill1
+# ---- wave2: the next wave (30 s: it may start in the frame the last AI died) ----
+frameprof start perfwave_wave2.csv 8 2000
+sleep 30000
+frameprof stop wave2
+log-objects CAIObject
+screenshot perfwave_wave2.png
+# ---- allkill2: every AI dies again ----
+frameprof start perfwave_allkill2.csv 8 1000
+sleep 500
+server-trigger TDMGameControl AIALLKILL
+# (about 3 s later the server ends the round: the result screen is not part of the window)
+sleep 2000
+frameprof stop allkill2
+quit

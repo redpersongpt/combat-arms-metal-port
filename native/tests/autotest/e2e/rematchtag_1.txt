@@ -1,0 +1,94 @@
+# Rematch in One Man Army (TAG), mode 22 (run.sh rematchtag): the single play room started, the
+# match left with Esc -> Return To Lobby -> Yes (CCBAInterfaceMgr::GameExit, single play path:
+# MID_ESCAPE_EXIT_WORLD -> the server's NoneAccomplish -> MID_SINGLEPlAY_RESULT -> CL_SINGLE_PLAY_END),
+# the waiting room, Start again: the lobby accepts the second CL_SINGLE_PLAY_START (it answered
+# "Server error (252)" before) and the second match runs. TAG has no time or kill limit, so it has
+# no normal end; the second match is left with Esc as well and a third one starts.
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+timeout 120000
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot rematchtag_modes.png
+click 606 362
+sleep 1000
+screenshot rematchtag_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+screenshot rematchtag_waiting_room.png
+# match 1
+log rematch: match 1 start
+click 490 190
+timeout 240000
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchtag_match1.png
+# EXIT Menu -> Return To Lobby -> "you will not be eligible to receive reward items ..." -> Yes
+log rematch: match 1 esc exit
+key escape
+sleep 1500
+screenshot rematchtag_exit_menu1.png
+click 640 379
+sleep 2000
+screenshot rematchtag_exit_confirm1.png
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchtag_back_in_room1.png
+# match 2
+log rematch: match 2 start
+click 490 190
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchtag_match2.png
+log rematch: match 2 esc exit
+key escape
+sleep 1500
+click 640 379
+sleep 2000
+screenshot rematchtag_exit_confirm2.png
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchtag_back_in_room2.png
+# match 3
+log rematch: match 3 start
+click 490 190
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchtag_match3.png
+quit

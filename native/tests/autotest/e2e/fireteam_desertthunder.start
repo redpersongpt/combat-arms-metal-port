@@ -1,0 +1,6 @@
+# Desert Thunder (Sandhog_CP1): sector 1's AI comes from the touch triggers the player walks
+# through from the spawn. Sent here directly, as the player would touch them: MsgStartup01 (the
+# mission's captions), S1_Initiator (the patrols S1_PS01..04), S1_Lane01_Spawner (lane 1).
+server-trigger MsgStartup01 trigger
+server-trigger S1_Initiator trigger
+server-trigger S1_Lane01_Spawner trigger

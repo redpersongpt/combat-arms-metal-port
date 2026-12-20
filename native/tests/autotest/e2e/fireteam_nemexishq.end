@@ -1,0 +1,40 @@
+# NEMEXIS HQ, HARD, an objective map (sector after sector): its movies come from the world's own
+# sector change triggers, sent here directly (the objectives are not played): S1CtoS2 (PLAYCINEMA
+# NemexisHQMove1, NemexisHQ01.bik), S2toS3A (NemexisHQ02.bik), S3AtoS3B (NemexisHQ03.bik), S3BFinTri
+# (the end: NemexisHQ04.bik, MISSIONCOMPLETE 8 s later), then the result screen.
+timeout 60000
+server-trigger S1CtoS2 unlock
+server-trigger S1CtoS2 trigger
+expect-log binkw32: .*NemexisHQ01\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME)
+sleep 20000
+server-trigger S2toS3A unlock
+server-trigger S2toS3A trigger
+timeout 60000
+expect-log binkw32: .*NemexisHQ02\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema2.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME)
+sleep 20000
+server-trigger S3AtoS3B unlock
+server-trigger S3AtoS3B trigger
+timeout 60000
+expect-log binkw32: .*NemexisHQ03\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema3.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME)
+sleep 20000
+server-trigger S3BFinTri unlock
+server-trigger S3BFinTri trigger
+timeout 60000
+expect-log binkw32: .*NemexisHQ04\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema4.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

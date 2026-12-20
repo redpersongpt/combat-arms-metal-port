@@ -1,0 +1,98 @@
+# FONTS (development): the screens whose text the FONTS package compares with the Windows / Wine
+# references, at 1280x800 windowed: login, server list, Game Lobby, shop catalogue, create room,
+# waiting room, then Cabin Fever: the HUD with the mission title, the scoreboard (Tab held) and a
+# chat line. Run with LTMAC_GDI_TRACE=1 to log every font the game creates
+# (tests/autotest/e2e/run.sh fonts). Coordinates are 1280x800 back buffer pixels (m3_room.txt,
+# shop_1_buy.txt).
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 2500
+screenshot fonts_login.png
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+screenshot fonts_nickname.png
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+screenshot fonts_serverlist_popup.png
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+screenshot fonts_serverlist.png
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+screenshot fonts_lobby.png
+# ---- shop: Weapon > All of the Rental tab
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+click 740 173
+sleep 1500
+move 760 273
+sleep 1500
+click 925 208
+sleep 3000
+move 640 790
+sleep 500
+screenshot fonts_shop.png
+# ---- back to the Game Lobby, Create Room -> Single Player -> Fireteam -> Cabin Fever
+click 643 37
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot fonts_mode_list.png
+# (after the shop detour Fireteam is the second row: 382 is Elimination)
+click 585 398
+sleep 1000
+click 783 366
+sleep 1000
+click 597 408
+sleep 1000
+screenshot fonts_create_room.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+screenshot fonts_waiting_room.png
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+# the mission title ("OPERATION CABIN FEVER") is up for a few seconds
+sleep 1500
+screenshot fonts_hud_title.png
+sleep 6000
+screenshot fonts_hud.png
+key tab down
+sleep 1000
+screenshot fonts_scoreboard.png
+key tab up
+sleep 500
+key return
+sleep 500
+type Hello from the Mac 0123456789
+sleep 300
+screenshot fonts_chat_typing.png
+key return
+sleep 800
+screenshot fonts_chat.png
+quit cmd-q

@@ -1,0 +1,9 @@
+# Desert Fox: no AI at the start; sector 1's AI is spawned by the touch triggers the player walks
+# through on his way there (PlayerOnceActivate). Sent here directly, as the player would touch them:
+# MsgStartup_S101 (the sector's captions, Set S1 1), S1_Initiator (the guards: S1B..S1E_GD_Spawner)
+# and S1A_LN01 / S1A_LN02 / S1A_PS (the line and patrol spawners).
+server-trigger MsgStartup_S101 trigger
+server-trigger S1_Initiator trigger
+server-trigger S1A_LN01_Initiator trigger
+server-trigger S1A_LN02_Initiator trigger
+server-trigger S1A_PS_Initiator trigger

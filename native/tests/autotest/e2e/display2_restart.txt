@@ -1,0 +1,9 @@
+# Display options, second start (tests/autotest/e2e/run.sh display): the client started again on the
+# data of display_options.txt comes up in the mode saved in the profile (1728x1080, full screen).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+expect-mode 1728 1080 fullscreen
+screenshot display2_login.png
+quit

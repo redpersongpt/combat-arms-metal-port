@@ -1,0 +1,104 @@
+# Rematch in One Man Army, mode 3 (run.sh rematchoma): match 1 left with Esc -> Return To Lobby ->
+# Yes (CL_SINGLE_PLAY_END end_state 0), match 2 played to its normal end (the room's kill goal: the
+# player fires at the nearest bot, the bots fight everyone; FreeForAllMissionMgr OBJECTPLAY ->
+# OBJECTPREEND -> MissionEnd -> MID_SINGLEPlAY_RESULT -> CL_SINGLE_PLAY_END end_state 1), the result
+# screen (the lobby's CLR_SinglePlayEnd), back in the waiting room, match 3 starts.
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+timeout 120000
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot rematchoma_modes.png
+click 606 418
+sleep 1000
+screenshot rematchoma_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 6; Goal: the first (lowest) entry of the list
+click 1251 169
+sleep 1000
+click 1120 282
+sleep 1000
+click 1251 195
+sleep 1000
+screenshot rematchoma_goal_choices.png
+click 1120 219
+sleep 1000
+screenshot rematchoma_waiting_room.png
+# match 1
+log rematch: match 1 start
+click 490 190
+timeout 240000
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchoma_match1.png
+log rematch: match 1 esc exit
+key escape
+sleep 1500
+screenshot rematchoma_exit_menu1.png
+click 640 379
+sleep 2000
+screenshot rematchoma_exit_confirm1.png
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchoma_back_in_room1.png
+# match 2: played to the kill goal
+log rematch: match 2 start
+click 490 190
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchoma_match2.png
+log rematch: match 2 played to its end
+aim-ai 1500000 fire until-log FFA DMSTAT : OBJECTPLAY -> OBJECTPREEND
+timeout 300000
+wait-screen RESULT
+sleep 4000
+screenshot rematchoma_result.png
+sleep 4000
+screenshot rematchoma_result2.png
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot rematchoma_back_in_room2.png
+# match 3
+log rematch: match 3 start
+click 490 190
+timeout 240000
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchoma_match3.png
+quit

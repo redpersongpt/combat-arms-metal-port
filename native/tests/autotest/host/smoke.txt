@@ -1,0 +1,41 @@
+# Host smoke test of the -autotest driver. Runs in the no-shell development mode (run.sh: an empty
+# CA_MODULE_DIR), where the host echoes the window messages ("CombatArms: input ...") so the
+# synthetic input can be checked on its way through the Cocoa path to the window procedure.
+# The engine has started its renderer and the main loop runs.
+expect-log ^CombatArms: auth endpoint
+expect-log renderer: started|LithTech initialized
+wait 10
+# input through the Cocoa path
+move 640 400
+click 100 100
+key a
+key shift down
+key b
+key shift up
+type admin
+key return
+wheel 1
+sleep 50
+timeout 5000
+expect-log ^CombatArms: input WM_MOUSEMOVE 640,400$
+expect-log ^CombatArms: input WM_LBUTTONDOWN 100,100$
+expect-log ^CombatArms: input WM_LBUTTONUP 100,100$
+expect-log ^CombatArms: input WM_KEYDOWN 0x41$
+expect-log ^CombatArms: input WM_CHAR 0x61$
+expect-log ^CombatArms: input WM_KEYUP 0x41$
+expect-log ^CombatArms: input WM_KEYDOWN 0x10$
+expect-log ^CombatArms: input WM_KEYDOWN 0x42$
+expect-log ^CombatArms: input WM_CHAR 0x42$
+expect-log ^CombatArms: input WM_KEYUP 0x10$
+expect-log ^CombatArms: input WM_CHAR 0x61$
+expect-log ^CombatArms: input WM_CHAR 0x64$
+expect-log ^CombatArms: input WM_CHAR 0x6d$
+expect-log ^CombatArms: input WM_CHAR 0x69$
+expect-log ^CombatArms: input WM_CHAR 0x6e$
+expect-log ^CombatArms: input WM_KEYDOWN 0x0d$
+expect-log ^CombatArms: input WM_MOUSEWHEEL 120$
+screenshot smoke.png
+# waits for frame 300 (the script is around frame 130 here)
+screenshot 300 smoke300.png
+log smoke done
+quit

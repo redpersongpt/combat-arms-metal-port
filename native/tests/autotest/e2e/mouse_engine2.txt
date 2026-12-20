@@ -1,0 +1,70 @@
+# Engine2.exe mouse input (DISPLAY+INPUT): M3's path into Fireteam / Cabin Fever, then turn with the
+# raw mouse path (GCMouse device counts) at a high report rate: 1..16 reports per frame, like a
+# 1 kHz mouse at varying frame times. With MouseSmoothingEnable 0 (the native default, Engine2.exe's
+# unsmoothed axes) every frame's axis offset is the frame's counts times one constant (rawlook's
+# limit 0.5%: linear, no wobble) and the view turns; MouseSmoothingEnable 1 (Engine.exe's 3-sample
+# interpolation) is measured as the control (printed, no limit).
+# Run with tests/autotest/e2e/run.sh mouse.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+# the mission title fades out
+sleep 6000
+screenshot mouse_spawn.png
+console MouseSmoothingEnable
+rawlook 2 0 60 16 0.5
+sleep 500
+screenshot mouse_turned.png
+diff-threshold 24
+expect-diff mouse_spawn.png mouse_turned.png 0 100 1000 330 20
+# the control: Engine.exe's smoothed axes (the per-frame offset follows the last 3 samples)
+console MouseSmoothingEnable 1
+rawlook -2 0 60 16
+console MouseSmoothingEnable 0
+# and back, unsmoothed, vertical too
+rawlook -2 1 60 16 0.5
+sleep 500
+screenshot mouse_back.png
+quit

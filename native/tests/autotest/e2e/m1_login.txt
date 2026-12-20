@@ -1,0 +1,22 @@
+# M1 (PLAN_1TO1.md 2.16): the engine starts with the real CShell and the login screen is up (no
+# shutdown message on the way), and its picture is within a threshold of the reference. Run with
+# tests/autotest/e2e/run.sh m1.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+screenshot m1_login.png
+# The reference: the native login screen of 6f211ed1 (docs/screens; the same 1280x800 profile, the
+# saved id "admin"). WP-REF's Wine reference (tests/reference) replaces it once it exists. A black,
+# garbled or half-drawn frame differs in most pixels; font or gamma work (TEXT, RENDER) moves the text
+# and the shades a little, hence the margins: at most 5% of the whole frame and 15% of the login
+# panel (text, edit boxes, buttons) differ by more than 48 in a channel.
+load-image m1_login_ref.png docs/screens/m1_login_native.png
+diff-threshold 48
+expect-diff m1_login_ref.png m1_login.png 0 0 1280 800 0 5
+expect-diff m1_login_ref.png m1_login.png 350 465 588 220 0 15
+# the white "COMBAT ARMS" logo (28654 pixels in the reference) and the login panel's dark body
+# (39935 pixels within 8 of #262524) are there at all
+expect-color m1_login.png 430 40 420 155 f0f0f0 30 15000
+expect-color m1_login.png 350 486 586 196 262524 8 20000
+quit

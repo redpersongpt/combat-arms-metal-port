@@ -1,0 +1,109 @@
+# M6 (WP-MEDIA, B27): the game's Bink movies played from the .bik files themselves by the native
+# Bink 1 decoder (engine/sys/mac/bink_shim/bink_decoder.cpp), no converted movies. The intro logos
+# (RenderMovie: LOGO.bik is not in the data, then nelogo.bik and calogo.bik with their sound), then
+# M3's path into Fireteam / Cabin Fever and the map's ending cinematic: the end trigger's commands
+# ("msg Level03GameControl (PLAYCINEMA CabinFeverMove1); delay 3.2 (... CabinFeverMove2); delay 7.37
+# (... CabinFeverMove3)" and SHOWHUD 0) sent by the in-process server (server-cinema /
+# server-showhud: the 15 waves before the real trigger are not played), CShell plays them with
+# PLAYBACK_FULLSCREEN | PLAYBACK_PAUSEATLASTFRAME. Every picture is checked on its screenshot.
+# Run with tests/autotest/e2e/run.sh m6.
+timeout 120000
+# ---- intro logos (the script runs inside RenderMovie's loop) ----
+expect-log binkw32: Game.MOVIES.nelogo\.bik -> .*nelogo\.bik: 1024x768, 30 frames at 10000000/333333 .*BIKi, no sound
+sleep 700
+screenshot m6_nelogo.png
+expect-log binkw32: Game.MOVIES.calogo\.bik -> .*calogo\.bik: 1024x768, 95 frames at 5000000/208333 .*BIKi, sound 44100 Hz 2 ch
+sleep 2200
+screenshot m6_calogo.png
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+screenshot m6_login.png
+# the logos (1024x768, drawn over the whole 1280x800 window): NEXON's white letters and its green
+# and blue mark, then COMBAT ARMS' white letters, on black (measured: 3011, 1017, 1220 of the
+# 80000 centre pixels, the left 300 columns all black; COMBAT ARMS 10526 of 96000)
+expect-color m6_nelogo.png 440 300 400 200 ffffff 40 1500
+expect-color m6_nelogo.png 440 300 400 200 c8dc3c 50 500
+expect-color m6_nelogo.png 440 300 400 200 0050a0 50 600
+expect-color m6_nelogo.png 0 0 300 800 000000 12 230000
+expect-color m6_calogo.png 400 300 480 200 e0e0e0 40 5000
+expect-color m6_calogo.png 0 0 300 800 000000 24 230000
+diff-threshold 32
+expect-diff m6_nelogo.png m6_calogo.png 400 300 480 200 20
+expect-diff m6_calogo.png m6_login.png 0 0 1280 800 50
+# ---- M3's path into Cabin Fever ----
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+# the mission title fades out
+sleep 6000
+screenshot m6_ingame.png
+# ---- the ending cinematic (the end trigger's Command2 and Command3) ----
+server-showhud 0
+server-cinema CabinFeverMove1
+expect-log binkw32: .*CabinFever_Ending01\.bik: 1280x720, 97 frames at 2500000/83333 .*BIKi, no sound
+sleep 1500
+screenshot m6_ending01.png
+sleep 1700
+server-cinema CabinFeverMove2
+expect-log binkw32: .*CabinFever_Ending02\.bik: 1280x720, 132 frames at 2500000/83333 .*BIKi, no sound
+sleep 2500
+screenshot m6_ending02.png
+sleep 1700
+server-cinema CabinFeverMove3
+expect-log binkw32: .*CabinFever_Ending03\.bik: 1280x720, 168 frames at 2500000/83333 .*BIKi, no sound
+sleep 3000
+screenshot m6_ending03.png
+# PLAYBACK_PAUSEATLASTFRAME: after its 168 frames (5.6 s) the last picture stays on the screen
+sleep 4500
+screenshot m6_ending03_last.png
+sleep 1000
+screenshot m6_ending03_held.png
+# the cinematics replace the game's view (1280x720 fitted into the 1280x800 window: black bars of
+# 40 rows above and below), each is another picture, the last one is held without change
+# (measured: 50 %, 97 %, 95 % changed, 0 % while held)
+expect-color m6_ending01.png 0 0 1280 40 000000 4 50000
+expect-color m6_ending01.png 0 760 1280 40 000000 4 50000
+diff-threshold 24
+expect-diff m6_ingame.png m6_ending01.png 0 100 1280 600 30
+expect-diff m6_ending01.png m6_ending02.png 0 100 1280 600 50
+expect-diff m6_ending02.png m6_ending03.png 0 100 1280 600 50
+expect-diff m6_ending03_last.png m6_ending03_held.png 0 0 1280 800 0 0.5
+quit

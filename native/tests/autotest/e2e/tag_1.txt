@@ -1,0 +1,64 @@
+# Fireteam map smoke test (template; run.sh "fireteam" writes one script per map, @MAPY@ / @MAP@ /
+# @WAVE@ replaced): M3's path, but the map picked from the Fireteam (single play) map list of the
+# create room popup, then the room started: the world loads, the player respawns, CShell's game
+# state goes to GS_PLAYING and the first wave spawns (AI objects that did not exist at the start).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: Fireteam
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot tag_modes.png
+click 606 362
+sleep 1000
+screenshot tag_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+screenshot tag_waiting_room.png
+click 1251 169
+sleep 1000
+screenshot tag_bot_count_choices.png
+click 1120 210
+sleep 1000
+screenshot tag_bots_changed.png
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+sleep 8000
+screenshot tag_spawn.png
+log-objects CAIObject
+key f6
+sleep 2500
+log-objects CAIObject
+screenshot tag_added_bot.png
+sleep 10000
+quit

@@ -1,0 +1,88 @@
+# Bot drops off a ledge after the player (the user's report: on a high platform the player jumps down,
+# the bot walks off the edge after him and stays in the air at the platform's height). TAG on
+# Overdose (bots chase the player): find-ledge looks for an edge near the player's spawn with a floor
+# 150..290 units below (no fall damage: CPlayerObj::UpdateFallDamage starts at 300); the nearest bot
+# goes onto the high side, the player right below it (he has jumped down), and the bot has to follow: walk
+# or drop off the edge, fall with gravity, land and reach the player. bottrack logs every bot's
+# position, vertical speed and the gap under its feet every 100 ms (ledge_track.csv) and reports
+# the share of time grounded / falling / hanging (in the air, not falling: the defect) / stuck.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> One Man Army (TAG) -> Overdose
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 783 366
+sleep 1000
+move 665 511
+wheel -26
+sleep 1000
+click 596 434
+sleep 1000
+screenshot ledge_overdose_selected.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+sleep 6000
+log-objects CAIObject
+bottrack start ledge_track.csv 100 player-only
+find-ledge 150 290
+place bot ledge-top
+sleep 400
+log ledge-jump-down
+place player ledge-bottom
+sleep 400
+aim-ai 1500
+screenshot ledge_2_player_below.png
+log-objects CAIObject
+sleep 300
+screenshot ledge_3.png
+log-objects CAIObject
+sleep 300
+screenshot ledge_4.png
+log-objects CAIObject
+sleep 600
+aim-ai 1200
+screenshot ledge_5.png
+log-objects CAIObject
+timeout 20000
+expect-near CAIObject 140
+screenshot ledge_6_bot_reached_player.png
+log-objects CAIObject
+sleep 4000
+log-objects CAIObject
+bottrack stop ledge
+quit

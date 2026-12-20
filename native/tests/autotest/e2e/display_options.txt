@@ -1,0 +1,70 @@
+# Display options (DISPLAY+INPUT): M2's path into the Game Lobby, then menu -> Option -> Graphic. The
+# resolution list holds every mode of the Mac's display (d3d9metal's EnumAdapterModes:
+# CGDisplayCopyAllDisplayModes in points and pixels + the common windowed sizes); 1728x1080 and
+# Full Screen are picked and applied with OK (CUserProfile::ApplyDisplay -> SetRenderMode ->
+# render_a d3d_Init -> ltmac_PrepareRenderWindow). The profile is saved: the runner starts the client
+# a second time on the same data (display2_restart.txt), which comes up in that mode.
+# Run with tests/autotest/e2e/run.sh display.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+# User Name is the saved "admin"; Password field, then LOGIN
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+# character creation: the 3D model and the window fade in
+sleep 3000
+# name field, then Check
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+# the typed name is drawn in the field (912 209 110 20; the caret alone is about 2.5%): pre-transformed
+# text with z 0 under the viewport depth range 0.1..1 was clipped by Metal once (d3d9metal ffgen.cpp),
+# the field stayed empty while the input itself worked
+click 1010 252
+sleep 2000
+# Create
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+# a new character gets the "Select training mode" popup over the server list
+# popup Exit, SERVER (opens its channel list), CHANNEL, Join
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+screenshot display_lobby.png
+expect-mode 1280 800 windowed
+# menu -> Option (the Graphic tab)
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+screenshot display_option.png
+# the resolution list
+click 675 161
+sleep 1000
+screenshot display_list.png
+diff-threshold 48
+expect-diff display_option.png display_list.png 582 175 190 490 8
+# 1728x1080: the game switches to it right away (the UI is laid out for the new size: the
+# coordinates below are 1728x1080 back buffer pixels), then Full Screen and OK
+click 622 540
+sleep 2000
+expect-mode 1728 1080 windowed
+click 802 189
+sleep 2000
+screenshot display_chosen.png
+click 797 982
+sleep 3000
+expect-mode 1728 1080 fullscreen
+screenshot display_applied.png
+quit

@@ -1,0 +1,21 @@
+# NEMEXIS Labs, the lost mission (run.sh "ftfail": fireteam_map.tmpl, fireteam_nemexislabs.start,
+# then this part in place of the fight and fireteam_nemexislabs.end): sector 1's AI is spawned,
+# then the world's FailTrigger is sent directly, as the world sends it when the players are out
+# (COOP_CHECKPLAYERNUM SuccessTrigger FailTrigger): PLAYCINEMA of NemexisLAB_Fail.bik, the mission
+# ends lost and the result screen follows. The one Bink movie of the nine maps' endings that the
+# fireteam case does not play (a second ending of the map, so not in the same run).
+timeout 180000
+expect-objects CAIObject 1 alive new
+log-objects CAIObject
+timeout 60000
+server-trigger FailTrigger unlock
+server-trigger FailTrigger trigger
+expect-log binkw32: .*NemexisLAB_Fail\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

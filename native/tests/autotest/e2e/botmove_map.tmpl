@@ -1,0 +1,90 @@
+# Bot locomotion on a competitive map without AI volumes (template; run.sh "botmove" writes one script
+# per map, @MODEY@ / @WHEEL@ / @MAPY@ / @BOTY@ / @MAP@ replaced): One Man Army (or TAG) single play,
+# the map picked from the room popup's map list, the most bots the room allows, then about 150 s of
+# play with CA_BOT_TRACE=1 (native_bot_trace.h: bottrace.csv, every bot every 0.25 s). The player
+# stays at the spawn and only turns onto the nearest bot (aim-ai without fire) for the screenshots;
+# bottrace.py reads the trace (airborne without falling, stuck, moving without a run animation);
+# bottrack (host_autotest.cpp) measures the same from outside (@TRACKOPT@: player-only for TAG).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army / One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+screenshot @MAP@_modes.png
+click 606 @MODEY@
+sleep 1000
+click 783 366
+sleep 1000
+screenshot @MAP@_maplist.png
+move 665 511
+wheel @WHEEL@
+sleep 1000
+screenshot @MAP@_maplist_scrolled.png
+click 596 @MAPY@
+sleep 1000
+screenshot @MAP@_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+screenshot @MAP@_bot_count_choices.png
+click 1120 @BOTY@
+sleep 1000
+screenshot @MAP@_waiting_room.png
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+log botmove-start
+bottrack start @MAP@_track.csv 100 @TRACKOPT@
+sleep 3000
+screenshot @MAP@_spawn.png
+log-objects CAIObject
+aim-ai 20000
+screenshot @MAP@_a1.png
+aim-ai 20000
+screenshot @MAP@_a2.png
+aim-ai 20000
+screenshot @MAP@_a3.png
+log-objects CAIObject
+aim-ai 20000
+screenshot @MAP@_a4.png
+aim-ai 20000
+screenshot @MAP@_a5.png
+aim-ai 20000
+screenshot @MAP@_a6.png
+aim-ai 20000
+screenshot @MAP@_a7.png
+log-objects CAIObject
+bottrack stop @MAP@
+log botmove-end
+quit

@@ -1,0 +1,12 @@
+# Dead Vacation (CostaRecon_CP, the COOP GMS), NORMAL: the waves run to their end (kill-waves); the
+# last KillCount event sends "delay 3 (msg Ending_Controller trigger)": AIFREEZE, the in-engine camera
+# (camera0 moved to CameraPoint00) and MISSIONCOMPLETE 4 s later, the result screen. No Bink movie.
+timeout 60000
+kill-waves 2400000 until-log OBJECTPLAY -> OBJECTPREEND
+screenshot @MAP@_cinema1.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

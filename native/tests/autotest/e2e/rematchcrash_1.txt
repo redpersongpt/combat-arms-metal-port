@@ -1,0 +1,51 @@
+# run.sh rematchcrash, part 1 of 3 (one cae-lobby for all three client runs): a new character, a
+# One Man Army (TAG) match started, then Cmd+Q in the middle of it (no CL_SINGLE_PLAY_END).
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+timeout 120000
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+log rematchcrash: part 1 match start
+click 490 190
+timeout 240000
+wait-state GS_PLAYING
+expect-log FFA DMSTAT : OBJECTSTART -> OBJECTPLAY
+sleep 6000
+screenshot rematchcrash_1_match.png
+log rematchcrash: part 1 cmd-q in the match
+quit cmd-q

@@ -1,0 +1,19 @@
+# NEMEXIS Labs (NemexisLab_CP, the COOP GMS), NORMAL, an objective map: its end comes from the
+# world's own trigger, sent here directly (the objectives and the boss are not played): the players'
+# win S3_PlayerWin (PLAYCINEMA NemexisLabMove3, NemexisLAB_PlayerWin.bik, MISSIONCOMPLETE 1 5 s
+# later), the result screen. (SuccessTrigger, the end of sector 2, plays NemexisLAB_Sector2.bik and
+# starts sector 3, whose timer then ends the mission in S3_FinalBossWin - NemexisLAB_BossWin.bik,
+# MISSIONCOMPLETE 2 - within seconds when the boss fight is not played; FailTrigger plays
+# NemexisLAB_Fail.bik. One ending per run.)
+timeout 60000
+server-trigger S3_PlayerWin unlock
+server-trigger S3_PlayerWin trigger
+expect-log binkw32: .*NemexisLAB_PlayerWin\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

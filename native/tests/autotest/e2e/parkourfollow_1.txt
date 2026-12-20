@@ -1,0 +1,97 @@
+# The user's goal (b): the player walks and jumps a route over the boxes of Junk Flea and the TAG bot
+# (knife only) follows him the way he went. TAG on Junk Flea with one bot, held at its spawn while
+# find-perch looks for a way onto a box top from the open ground at (-140 0 -332) (one that needs
+# @JUMPS@ or more jumps of 30..@MAXJUMP@ if there is one, else one jump); the player goes to leg @FROMLEG@ of
+# that way (before its last take-off), the bot is let go, and 2.5 s later the player runs the rest
+# himself (walk-perch: W held, the view turned onto each leg, space for the jump onto the box).
+# bottrack every 100 ms (y over time of both),
+# the bot's trace (CA_BOT_TRACE=1: bottrace.csv and the "native bot nav:" lines: the player's jump as a
+# trail link, the bot's jumps), screenshots from the player's view turned back onto the bot once he is
+# up, expect-near when the bot is within 55 of him (on his level).
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> One Man Army (TAG) -> Junk Flea (the default map)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+click 1120 193
+sleep 1000
+click 490 190
+timeout 300000
+wait-state GS_PLAYING
+expect-objects CAIObject 1 alive
+place bot @BOTX@ @BOTY@ @BOTZ@
+hold-bots on
+place player -140 52 -332
+sleep 2000
+find-perch @HEIGHT@ @MAXJUMP@ 3000 60 1
+find-perch @HEIGHT@ @MAXJUMP@ 3000 60 @JUMPS@ isolated soft
+place player @PLACE@
+sleep 1500
+log-objects CAIObject
+screenshot follow_0_start.png
+bottrack start follow_track.csv 100 player-only
+log follow-release
+hold-bots off
+sleep 2500
+log follow-player-jumps
+@WALK@
+log follow-player-up
+screenshot follow_1_player_up.png
+log-objects CAIObject
+aim-ai 1500
+screenshot follow_2.png
+log-objects CAIObject
+aim-ai 1500
+screenshot follow_3.png
+log-objects CAIObject
+aim-ai 1500
+screenshot follow_4.png
+log-objects CAIObject
+aim-ai 1500
+screenshot follow_5.png
+log-objects CAIObject
+timeout 60000
+expect-near CAIObject 55
+log follow-reached
+screenshot follow_6_reached.png
+log-objects CAIObject
+sleep 1000
+screenshot follow_7.png
+bottrack stop follow
+quit

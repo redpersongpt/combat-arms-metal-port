@@ -1,0 +1,122 @@
+# Grenade throw animation toggle as a control of Options > Controls (native_nade_anim.h; run.sh
+# case_nadebind). Fresh profile: the toggle has no key in player.txt, so it gets X (logged at the
+# start: "NadeThrowAnimToggle had no key, default ##45 (X)"). M2's path to the Game Lobby, then
+# menu -> Option -> Control, the list scrolled to its end: the row "Hide grenade throw animation"
+# under Help / Super Soldiers shows X. Its key box clicked, K pressed: the row shows K; OK applies
+# and saves the profile ("NadeThrowAnimToggle bound to ##37 (K, command 143)", X does nothing).
+# Then a TAG match (nadetoggle_1.txt's room): X pressed does not toggle (no message between the
+# marks nb-press-x and nb-after-x), K toggles it ("Grenade throw animation hidden", a throw with
+# the view model hidden from the throw on, the pin pull drawn), K again shows it. nadebind2_restart.txt goes on with the saved profile.
+timeout 400000
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# ---- menu -> Option -> Control, the list scrolled to its end ----
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 680 71
+sleep 1500
+screenshot nb1_controls_top.png
+move 640 400
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb1_row_x.png
+# the row's label (right-aligned before its box, 630..815) and its key box (820..868) hold white text
+expect-color nb1_row_x.png 600 617 214 18 ffffff 60 30
+expect-color nb1_row_x.png 822 618 44 16 ffffff 60 8
+# ---- the toggle's key box, then K ----
+click 844 626
+sleep 800
+key k
+sleep 1000
+screenshot nb1_row_k.png
+diff-threshold 48
+expect-diff nb1_row_x.png nb1_row_k.png 820 617 48 18 1
+# nothing else on the list changed (the Help / Super Soldiers line above it)
+expect-diff nb1_row_x.png nb1_row_k.png 520 588 352 22 0 0.5
+# ---- OK: applied (CUserProfile::ApplyBindings) and saved ----
+click 590 727
+expect-log native nade anim: NadeThrowAnimToggle bound to ##37 \(K, command 143\)
+expect-log native nade anim: key ##45 \(X\) does nothing
+sleep 2000
+screenshot nb1_lobby.png
+# ---- a TAG match (nadetoggle_1.txt's path): Create Room -> Single Player -> One Man Army (TAG) ----
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+timeout 180000
+click 490 190
+wait-state GS_PLAYING
+sleep 1500
+server-trigger TDMGameControl AIFREEZE 1
+sleep 500
+key 4
+sleep 1500
+face-open 6000 12
+sleep 1500
+timeout 8000
+# ---- X: no longer the toggle ----
+log nb-press-x
+key x
+sleep 2000
+screenshot nb1_after_x.png
+log nb-after-x
+# ---- K: the toggle ----
+key k
+expect-log native nade anim: toggle message "Grenade throw animation hidden"
+sleep 1500
+screenshot nb1_k_hidden.png
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nb1_k_pin.png
+log-client-models
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nb1_k_throw.png
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+log-client-models
+sleep 5000
+key k
+expect-log native nade anim: toggle message "Grenade throw animation shown"
+sleep 1500
+screenshot nb1_k_shown.png
+quit

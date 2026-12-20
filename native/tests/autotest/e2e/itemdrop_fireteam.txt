@@ -1,0 +1,78 @@
+# Fireteam item drops (AI.cpp CAIObject::CreateBody): a dying AI rolls rand() % 100 against its
+# brain's DropItem/DropItemType table (AIButes_SCP.txt through the map's GMS FileOverride; Cabin
+# Fever's infected: Full_Ammo 30, Medikit 30) and spawns a RechagableItem (PropTypes model, touch
+# pickup) or a live CGrenade where it died. M3's path into Cabin Fever, then the player shoots the
+# AI (aim-ai: view turned with look deltas, the left button held - no cheat) until a drop lies on
+# the floor (an NPC_DROP_ITEM model: PRI_FULLSET or AMMO_FULLSET ammo, MEDICKIT; which one the roll
+# gives varies), walks up to it (goto-object: W and look deltas), looks at it and walks over it:
+# the server removes it (RechagableItem::Update -> RechargeFullAmmo / health, MID_PICKEDUP) and the HUD
+# shows the picked up item (MID_COOP_MESSAGE / MID_ITEM_GET -> HUDXMLDropItem).
+# Run with tests/autotest/e2e/run.sh itemdrop.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+wait-state GS_PLAYING
+# the mission title fades out
+sleep 6000
+screenshot itemdrop_spawn.png
+# shoot the first wave until an ammo box drops (every drop and live grenade is reported)
+timeout 120000
+aim-ai 240000 fire watch RechagableItem watch CGrenade until RechagableItem@NPC_DROP_ITEM
+screenshot itemdrop_kill.png
+log-objects RechagableItem
+# walk up to it, looking down at it: the dropped box on the floor
+goto-object RechagableItem@NPC_DROP_ITEM 30000 120
+sleep 300
+screenshot itemdrop_item.png
+# over it: picked up (the server removes it)
+goto-object RechagableItem@NPC_DROP_ITEM 30000 0
+sleep 800
+screenshot itemdrop_pickedup.png
+# the HUD shows the picked up item (HUDXMLDropItem: its icon above the HP counter; measured 33 % of
+# the rectangle changed)
+diff-threshold 32
+expect-diff itemdrop_item.png itemdrop_pickedup.png 5 670 70 52 10
+log-objects RechagableItem
+quit

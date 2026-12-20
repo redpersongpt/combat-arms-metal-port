@@ -1,0 +1,38 @@
+# shop_2_restart.txt - WP-LSHOP end-to-end, part 2: a new client against a restarted cae-lobby with
+# the state file of part 1 (shop_run.sh). The stored character logs in without the nickname screen;
+# its inventory still holds the rented FAMAS (equipped) and the activated Howa Type 89, the wallet is
+# still unlimited.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+screenshot shop_10_restart_inventory.png
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+click 740 173
+sleep 1500
+move 760 273
+sleep 1500
+click 925 208
+sleep 3000
+screenshot shop_11_restart_shop.png

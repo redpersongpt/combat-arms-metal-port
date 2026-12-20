@@ -1,0 +1,163 @@
+# PERF HD (development): perf_fire.txt in the user's setting - 1728x1117 full screen (the MacBook's
+# default "looks like" mode). M3's path at 1280x800 into the Game Lobby, then Option -> Graphic ->
+# 1728x1117 + Full Screen -> OK (as display_options.txt; the profile is changed in the test data
+# clone only), then perf_fire.txt's steps with every click scaled to 1728x1117 (the CA UI stretches x
+# and y separately). The same frameprof windows: fire1 fire2 kill1 kill2.
+# Generated from perf_fire.txt; run with tests/autotest/e2e/run.sh perfhd.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# ---- Option -> Graphic: 1728x1117, Full Screen, OK (the display_options.txt path) ----
+expect-mode 1280 800 windowed
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 675 161
+sleep 1000
+click 622 522
+sleep 2000
+expect-mode 1728 1117 windowed
+click 802 195
+sleep 1000
+click 797 1015
+sleep 3000
+expect-mode 1728 1117 fullscreen
+# ---- from here on the 1280x800 coordinates scaled to 1728x1117 ----
+click 859 169
+sleep 2000
+click 996 394
+sleep 1000
+click 1057 475
+sleep 1000
+click 790 556
+sleep 1000
+click 1057 511
+sleep 1000
+click 806 570
+sleep 1000
+click 795 747
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 662 265
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 6000
+screenshot perfhd_spawn.png
+# ---- fire1: first bursts (walls, floor, ceiling: different impact surfaces) ----
+frameprof start perfhd_fire1.csv 8 1000
+sleep 500
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+look 250 0
+sleep 200
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+look 0 120
+sleep 200
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+look -500 -240
+sleep 200
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+key r
+sleep 3000
+frameprof stop fire1
+screenshot perfhd_fire1.png
+# ---- fire2: the same again ----
+look 250 120
+sleep 300
+frameprof start perfhd_fire2.csv 8 1000
+sleep 500
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+look 250 0
+sleep 200
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+look -250 -120
+sleep 200
+mousedown 864 558
+sleep 700
+mouseup 864 558
+sleep 400
+key r
+sleep 3000
+frameprof stop fire2
+# ---- kill1: the first wave ----
+sleep 40000
+screenshot perfhd_wave1.png
+frameprof start perfhd_kill1.csv 8 1000
+mousedown 864 558
+sleep 1000
+mouseup 864 558
+sleep 300
+look 400 0
+sleep 200
+mousedown 864 558
+sleep 1000
+mouseup 864 558
+sleep 300
+server-trigger TDMGameControl AIALLKILL
+sleep 4000
+key r
+sleep 2000
+frameprof stop kill1
+screenshot perfhd_kill1.png
+# ---- kill2: the next wave ----
+sleep 25000
+screenshot perfhd_wave2.png
+frameprof start perfhd_kill2.csv 8 1000
+mousedown 864 558
+sleep 1000
+mouseup 864 558
+sleep 300
+look -400 0
+sleep 200
+mousedown 864 558
+sleep 1000
+mouseup 864 558
+sleep 300
+server-trigger TDMGameControl AIALLKILL
+# (about 3 s later the server ends the round: the result screen is not part of the window)
+sleep 2000
+frameprof stop kill2
+screenshot perfhd_kill2.png
+quit

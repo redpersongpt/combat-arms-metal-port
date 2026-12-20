@@ -1,0 +1,324 @@
+# crate_1.txt - supply cases end to end (run.sh crate): buy several kinds of case in the shop, open
+# each one from My Character > Inbox, the reward screen ("Parabens!" supply box) of each, the prize
+# products, the inventory afterwards. Screen coordinates are those of the 1280x800 back buffer.
+# Wallet unlimited (cae-lobby default). Bought in this order (the inbox lists the newest first):
+#   1 MYST-Eternal Gear       NX, consume type 6: the prize is a product, into the inbox (the case of
+#                             error 67; table estimated from the BR activation log)
+#   2 MYST-Bronze Item        NX all-items product, consume type 2: the prize item goes to the
+#                             inventory (table of the March 2024 BR backup)
+#   3 MYST-Advanced Gear Mod  NX, consume type 6 (table of data/master)
+#   4 Bubba's Secret Stash    NX all-items product, consume type 8: a double case, 3 prizes
+#   5 MYST-Hisec Case (NX)    the left one of the two "MYST-Hisec Case" cards, consume type 6
+#   6 MYST-Hisec Case (GP)    the right one, 4,500 GP: opens at the purchase (reward screen in the shop)
+# Then the inbox's first element is opened eight times: 5, its prize, 4 (three reward screens), 3, its
+# prize, 2, 1, its prize. A case shows its reward screen (OK at 637 564); a plain prize product goes
+# to the inventory without one (rounds 2, 5 and 8 click nothing there: a click at 637 564 would land
+# on the equipment slots). Each round first selects the Inbox tab again.
+timeout 180000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type CrateTester
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+# Shop tab
+click 895 86
+sleep 2000
+# ---- 1: eternal_gear
+click 1120 87
+type MYST-Eternal
+click 1197 86
+sleep 2500
+screenshot crate_01_search_eternal_gear.png
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_02_buy_eternal_gear.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot crate_03_bought_eternal_gear.png
+click 650 480
+sleep 2000
+# ---- 2: bronze
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Bronze Item
+click 1197 86
+sleep 2500
+screenshot crate_04_search_bronze.png
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_05_buy_bronze.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot crate_06_bought_bronze.png
+click 650 480
+sleep 2000
+# ---- 3: advgear
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Advanced Gear
+click 1197 86
+sleep 2500
+screenshot crate_07_search_advgear.png
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_08_buy_advgear.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot crate_09_bought_advgear.png
+click 650 480
+sleep 2000
+# ---- 4: bubba
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type Bubba
+click 1197 86
+sleep 2500
+screenshot crate_10_search_bubba.png
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_11_buy_bubba.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot crate_12_bought_bubba.png
+click 650 480
+sleep 2000
+# ---- 5: hisec_nx
+click 1120 87
+key ctrl down
+key a
+key ctrl up
+type MYST-Hisec
+click 1197 86
+sleep 2500
+screenshot crate_13_search_hisec_nx.png
+click 850 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_14_buy_hisec_nx.png
+click 590 551
+sleep 2500
+click 650 480
+sleep 2500
+click 593 480
+sleep 3000
+screenshot crate_15_bought_hisec_nx.png
+click 650 480
+sleep 2000
+# ---- 6: MYST-Hisec Case (GP), the right card: the case opens at the purchase
+click 1110 250
+sleep 1500
+click 1197 114
+sleep 1500
+screenshot crate_16_buy_hisec_gp.png
+click 590 551
+sleep 2500
+screenshot crate_17_hisec_gp_step1.png
+click 650 480
+sleep 3000
+screenshot crate_18_hisec_gp_step2.png
+click 593 480
+sleep 3000
+screenshot crate_19_hisec_gp_step3.png
+click 637 564
+sleep 2500
+screenshot crate_20_hisec_gp_after.png
+# ---- My Character > Inbox, view by individuals
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+# open round 1
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_30_round1_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_31_round1_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_32_round1_reward1.png
+click 637 564
+sleep 2500
+# open round 2
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_33_round2_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_34_round2_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_35_round2_prize.png
+# open round 3
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_36_round3_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_37_round3_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_38_round3_reward1.png
+click 637 564
+sleep 2500
+screenshot crate_39_round3_reward2.png
+click 637 564
+sleep 2500
+screenshot crate_40_round3_reward3.png
+click 637 564
+sleep 2500
+# open round 4
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_41_round4_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_42_round4_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_43_round4_reward1.png
+click 637 564
+sleep 2500
+# open round 5
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_44_round5_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_45_round5_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_46_round5_prize.png
+# open round 6
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_47_round6_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_48_round6_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_49_round6_reward1.png
+click 637 564
+sleep 2500
+# open round 7
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_50_round7_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_51_round7_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_52_round7_reward1.png
+click 637 564
+sleep 2500
+# open round 8
+click 896 88
+sleep 2500
+click 925 130
+sleep 2000
+screenshot crate_53_round8_inbox.png
+click 880 210
+sleep 1500
+click 1188 119
+sleep 2500
+screenshot crate_54_round8_confirm.png
+click 590 511
+sleep 4500
+screenshot crate_55_round8_prize.png
+# ---- the inventory afterwards (all categories)
+click 896 88
+sleep 2500
+screenshot crate_70_inbox_end.png
+click 782 88
+sleep 3000
+screenshot crate_71_inventory.png
+wheel -10
+sleep 1500
+screenshot crate_72_inventory_scrolled.png
+quit

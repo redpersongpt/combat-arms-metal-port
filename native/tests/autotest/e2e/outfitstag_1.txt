@@ -1,0 +1,82 @@
+# TAG bot outfits (One Man Army (TAG), 1 vs 4): as outfitstag_1.txt for the TAG chasers, whose random
+# gear (native TAG outfit: ... speed=20..25) follows the same equip rules: close-ups of the 4 bots.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 4
+click 1251 169
+sleep 1000
+click 1120 246
+sleep 1000
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+expect-objects CAIObject 4 4 alive
+log-objects CAIObject
+sleep 3000
+server-trigger TDMGameControl AIFREEZE 1
+sleep 500
+show-ai 0 700 150
+screenshot outfitstag_0_front.png
+show-ai 0 500 150 150
+screenshot outfitstag_0_back.png
+show-ai 0 500 75 20
+screenshot outfitstag_0_head.png
+show-ai 1 700 150
+screenshot outfitstag_1_front.png
+show-ai 1 500 150 150
+screenshot outfitstag_1_back.png
+show-ai 1 500 75 20
+screenshot outfitstag_1_head.png
+show-ai 2 700 150
+screenshot outfitstag_2_front.png
+show-ai 2 500 150 150
+screenshot outfitstag_2_back.png
+show-ai 2 500 75 20
+screenshot outfitstag_2_head.png
+show-ai 3 700 150
+screenshot outfitstag_3_front.png
+show-ai 3 500 150 150
+screenshot outfitstag_3_back.png
+show-ai 3 500 75 20
+screenshot outfitstag_3_head.png
+server-trigger TDMGameControl AIFREEZE 0
+sleep 3000
+log-objects CAIObject
+quit

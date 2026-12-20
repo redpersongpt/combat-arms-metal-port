@@ -1,0 +1,5 @@
+# NEMEXIS Labs: sector 1A's AI comes from the touch triggers the player walks through from the
+# spawn. Sent here directly, as the player would touch them: S1A_TchTri00 (Tig_Guard00..02, the
+# captions), S1A_TchTri01 (Tig_Guard03 ...).
+server-trigger S1A_TchTri00 trigger
+server-trigger S1A_TchTri01 trigger

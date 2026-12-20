@@ -1,0 +1,83 @@
+# Junk Flea's elevated floors that only jumps get onto (development, only when named): find-perch from
+# the open ground and from the bot's spawn, crouch jumps (54) and plain jumps only (44), any perch or
+# "isolated" ones (a drop on every side: a box or container top); after each the player goes onto
+# the last perch found for a screenshot.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+click 1120 193
+sleep 1000
+click 490 190
+timeout 300000
+wait-state GS_PLAYING
+expect-objects CAIObject 1 alive
+place bot -908 -188 -572
+hold-bots on
+log explore-1
+find-perch 60 54 3000 60 1 soft from -140 0 -332
+place player perch
+sleep 1500
+screenshot ex_1.png
+log explore-2
+find-perch 60 54 3000 60 1 isolated soft from -140 0 -332
+place player perch
+sleep 1500
+screenshot ex_2.png
+log explore-3
+find-perch 60 44 3000 60 1 soft from -140 0 -332
+place player perch
+sleep 1500
+screenshot ex_3.png
+log explore-4
+find-perch 60 44 3000 60 1 isolated soft from -140 0 -332
+place player perch
+sleep 1500
+screenshot ex_4.png
+log explore-5
+find-perch 60 44 3000 60 1 isolated soft from 449 0 -1477
+place player perch
+sleep 1500
+screenshot ex_5.png
+log explore-6
+find-perch 60 54 3000 60 1 isolated soft from 449 0 -1477
+place player perch
+sleep 1500
+screenshot ex_6.png
+quit

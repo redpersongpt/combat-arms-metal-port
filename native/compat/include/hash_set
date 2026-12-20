@@ -1,0 +1,3 @@
+/* compat shim for MSVC <hash_set> */
+#pragma once
+#include "ltcompat_hash.h"

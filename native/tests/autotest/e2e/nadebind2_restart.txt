@@ -1,0 +1,168 @@
+# Grenade throw animation toggle as a control, second start (run.sh case_nadebind, after
+# nadebind_1.txt on the same data, KEEP_DATA=1). The saved profile binds the toggle to K at the start
+# ("NadeThrowAnimToggle bound to ##37 (K, command 143)"); Options > Control shows K in its row.
+#   1. the toggle's box -> X, OK: the engine binds X to the toggle again
+#   2. Radar Map Enlarge's box -> X: X is bound to the toggle (command 143, now one of g_CommandArray),
+#      so CXMLScreenOption::KeyRemappable lets it go, the conflict check (UnBind) takes it from the
+#      toggle (its row: N/A) and Enlarge shows X; OK: X does IncRadarScale, the toggle has no key
+#   3. Cancel reloads the saved profile: the toggle has no key and X is used, so it keeps none
+#      ("NadeThrowAnimToggle keeps no key"); its box -> K, OK
+#   4. Graphic: 1728x1117, Full Screen, OK (perfhd_fire.txt's path); Options > Control at that size
+#      (every click scaled from 1280x800: x 1.35, y 1.39625); Load Default: the toggle gets X back
+#      (the default profile has no key for it, X is free there), Enlarge its "="; Cancel: the saved
+#      profile again (K, Enlarge X)
+timeout 120000
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# ---- Option -> Control: the row keeps K ----
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 680 71
+sleep 1500
+move 640 400
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb2_row_k.png
+expect-color nb2_row_k.png 600 617 214 18 ffffff 60 30
+expect-color nb2_row_k.png 822 618 44 16 ffffff 60 8
+# ---- 1. the toggle back to X, OK ----
+click 844 626
+sleep 800
+key x
+sleep 1000
+screenshot nb2_row_x.png
+diff-threshold 48
+expect-diff nb2_row_k.png nb2_row_x.png 820 617 48 18 1
+click 590 727
+expect-log native nade anim: NadeThrowAnimToggle bound to ##45 \(X, command 143\)
+expect-log native nade anim: key ##45 \(X\) does NadeThrowAnimToggle \(command 143\)
+sleep 2000
+# ---- 2. X to Radar Map Enlarge: taken from the toggle ----
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 680 71
+sleep 1500
+move 640 400
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb2_before_radar.png
+click 669 532
+sleep 800
+key x
+sleep 1000
+screenshot nb2_x_radar.png
+# Enlarge's box changed ("=" -> "X"), so did the toggle's ("X" -> "N/A")
+expect-diff nb2_before_radar.png nb2_x_radar.png 645 523 48 18 1
+expect-diff nb2_before_radar.png nb2_x_radar.png 820 617 48 18 1
+click 590 727
+expect-log native nade anim: NadeThrowAnimToggle not bound
+expect-log native nade anim: key ##45 \(X\) does IncRadarScale \(command 96\)
+sleep 2000
+# ---- 3. Cancel reloads the saved profile: the toggle keeps no key; then K ----
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 680 71
+sleep 1500
+click 690 727
+expect-log native nade anim: NadeThrowAnimToggle keeps no key, ##45 \(X\) is used by another command
+expect-log native nade anim: NadeThrowAnimToggle not bound
+sleep 2000
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 680 71
+sleep 1500
+move 640 400
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb2_unbound.png
+click 844 626
+sleep 800
+key k
+sleep 1000
+screenshot nb2_row_k2.png
+expect-diff nb2_unbound.png nb2_row_k2.png 820 617 48 18 1
+click 590 727
+expect-log native nade anim: NadeThrowAnimToggle bound to ##37 \(K, command 143\)
+expect-log native nade anim: key ##45 \(X\) does IncRadarScale \(command 96\)
+sleep 2000
+# ---- 4. 1728x1117 full screen (Option -> Graphic, the display_options.txt / perfhd_fire.txt path) ----
+expect-mode 1280 800 windowed
+click 55 22
+sleep 1500
+click 82 445
+sleep 2000
+click 675 161
+sleep 1000
+click 622 522
+sleep 2000
+expect-mode 1728 1117 windowed
+click 802 195
+sleep 1000
+click 797 1015
+sleep 3000
+expect-mode 1728 1117 fullscreen
+# Option -> Control at 1728x1117, the list scrolled to its end
+click 74 31
+sleep 1500
+click 111 621
+sleep 2000
+click 918 99
+sleep 1500
+move 864 558
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb2_hd_row.png
+expect-color nb2_hd_row.png 810 862 289 25 ffffff 60 40
+expect-color nb2_hd_row.png 1110 863 59 22 ffffff 60 10
+# Load Default: the toggle gets X (the default profile has no key for it and X is free there)
+click 1122 961
+expect-log native nade anim: NadeThrowAnimToggle had no key, default ##45 \(X\)
+expect-log native nade anim: NadeThrowAnimToggle bound to ##45 \(X, command 143\)
+sleep 1500
+move 864 558
+sleep 300
+wheel -30
+sleep 1000
+screenshot nb2_hd_default.png
+expect-diff nb2_hd_row.png nb2_hd_default.png 1107 861 65 25 1
+# Cancel: the saved profile (K, Enlarge X)
+click 932 1015
+expect-log native nade anim: NadeThrowAnimToggle bound to ##37 \(K, command 143\)
+expect-log native nade anim: key ##45 \(X\) does IncRadarScale \(command 96\)
+sleep 2000
+quit

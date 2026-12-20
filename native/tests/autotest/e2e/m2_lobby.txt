@@ -1,0 +1,50 @@
+# M2 (PLAN_1TO1.md 2.16): login admin/admin -> character creation -> server list -> channel -> Game Lobby.
+# Run with tests/autotest/e2e/run.sh m2 (it starts its own cae-lobby: a fresh account every run, so
+# the character creation screen always comes). Coordinates are back buffer pixels at 1280x800, the
+# same as the Wine-era automation (MacPort/tools/winput/session.sh).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+screenshot m1_login.png
+# User Name is the saved "admin"; Password field, then LOGIN
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+# character creation: the 3D model and the window fade in
+sleep 3000
+# name field, then Check
+click 1110 216
+sleep 300
+screenshot m2_name_empty.png
+type MacSoldier
+sleep 500
+screenshot m2_name_typed.png
+# the typed name is drawn in the field (912 209 110 20; the caret alone is about 2.5%): pre-transformed
+# text with z 0 under the viewport depth range 0.1..1 was clipped by Metal once (d3d9metal ffgen.cpp),
+# the field stayed empty while the input itself worked
+diff-threshold 48
+expect-diff m2_name_empty.png m2_name_typed.png 912 209 110 20 5
+click 1010 252
+sleep 2000
+screenshot m2_nickname.png
+# Create
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+# a new character gets the "Select training mode" popup over the server list
+screenshot m2_server_list.png
+# popup Exit, SERVER (opens its channel list), CHANNEL, Join
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+screenshot m2_channel.png
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+screenshot m2_lobby.png
+quit

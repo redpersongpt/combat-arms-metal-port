@@ -1,0 +1,152 @@
+# PERF (development): frame times while firing and while zombies die in Fireteam / Cabin Fever.
+# M3's path into the map, then "frameprof" windows (host_frameprof.cpp: every frame's time, the
+# d3d9metal pipelines / shader functions built in it, and a 1 kHz sample of the main thread's stack
+# for each frame >= 8 ms (a 120 Hz frame), printed as "frameprof: spike ..."):
+#   fire1  the first bursts after the spawn (muzzle flash, tracers, shells, impacts: first uses)
+#   fire2  the same again (all of it was used once)
+#   kill1  the first wave comes in; bursts at it, then every AI dies at once (the GameControl's
+#          AIALLKILL trigger, sent by the in-process server: server-trigger) - the death / body FX
+#   kill2  the second wave, the same (the window ends before the round's result screen: killing
+#          every AI twice ends the round)
+# Each window ends with "frameprof: <name>: N frames ... median, p90, p99, p99.9, max ...".
+# Run with tests/autotest/e2e/run.sh perf.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 6000
+screenshot perf_spawn.png
+# ---- fire1: first bursts (walls, floor, ceiling: different impact surfaces) ----
+frameprof start perf_fire1.csv 8 1000
+sleep 500
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+look 250 0
+sleep 200
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+look 0 120
+sleep 200
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+look -500 -240
+sleep 200
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+key r
+sleep 3000
+frameprof stop fire1
+screenshot perf_fire1.png
+# ---- fire2: the same again ----
+look 250 120
+sleep 300
+frameprof start perf_fire2.csv 8 1000
+sleep 500
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+look 250 0
+sleep 200
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+look -250 -120
+sleep 200
+mousedown 640 400
+sleep 700
+mouseup 640 400
+sleep 400
+key r
+sleep 3000
+frameprof stop fire2
+# ---- kill1: the first wave ----
+sleep 40000
+screenshot perf_wave1.png
+frameprof start perf_kill1.csv 8 1000
+mousedown 640 400
+sleep 1000
+mouseup 640 400
+sleep 300
+look 400 0
+sleep 200
+mousedown 640 400
+sleep 1000
+mouseup 640 400
+sleep 300
+server-trigger TDMGameControl AIALLKILL
+sleep 4000
+key r
+sleep 2000
+frameprof stop kill1
+screenshot perf_kill1.png
+# ---- kill2: the next wave ----
+sleep 25000
+screenshot perf_wave2.png
+frameprof start perf_kill2.csv 8 1000
+mousedown 640 400
+sleep 1000
+mouseup 640 400
+sleep 300
+look -400 0
+sleep 200
+mousedown 640 400
+sleep 1000
+mouseup 640 400
+sleep 300
+server-trigger TDMGameControl AIALLKILL
+# (about 3 s later the server ends the round: the result screen is not part of the window)
+sleep 2000
+frameprof stop kill2
+screenshot perf_kill2.png
+quit

@@ -1,0 +1,138 @@
+# Grenade throw animation toggle, second start (run.sh case_nadetoggle, after nadetoggle_1.txt on the
+# same data, KEEP_DATA=1): the profile that nadetoggle_1.txt left with the throw animation hidden comes
+# up with it hidden ("native nade anim: profile ...: throw animation hidden"). Fireteam (Cabin Fever,
+# M3's room, the normal grenade count): the throw is hidden without any key press (the pin pull is
+# drawn, the hand is gone from the throw on), also while the empty hand switches back to another
+# weapon after the last grenade; Esc -> Return To Lobby -> the second
+# match (M5's path) keeps it (another hidden throw); then key X shows the animation again
+# ("Grenade throw animation shown").
+timeout 400000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Fireteam (its row as in itemdrop_fireteam.txt), Cabin Fever
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 585 398
+sleep 1000
+click 783 366
+sleep 1000
+click 597 408
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+timeout 180000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+wait-state GS_PLAYING
+sleep 1500
+key 4
+sleep 1500
+face-open 6000 4
+sleep 1000
+timeout 8000
+# ---- first match: hidden from the profile, no key press ----
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nt2_m1_pin.png
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nt2_m1_throw.png
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+screenshot nt2_m1_flight.png
+log-client-models
+# back off: in the cabin a grenade can bounce back at the player
+key s down
+sleep 1500
+key s up
+sleep 1000
+screenshot nt2_m1_after.png
+# ---- Esc -> Return To Lobby -> the second match ----
+timeout 180000
+key escape
+sleep 1500
+click 640 379
+sleep 2000
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+click 490 190
+expect-log ServerAppMessageFn nCurMap : 18, nMode : 18
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+wait-state GS_PLAYING
+sleep 1500
+key 4
+sleep 1500
+face-open 6000 4
+sleep 1000
+timeout 8000
+# ---- second match: still hidden ----
+mark-objects CGrenade
+mousedown 640 400
+expect-log native nade anim: ani [0-9]+ prefire
+sleep 150
+screenshot nt2_m2_pin.png
+sleep 100
+mouseup 640 400
+expect-log native nade anim: ani [0-9]+ postfire
+sleep 40
+screenshot nt2_m2_throw.png
+expect-objects CGrenade 1 new
+expect-client-model HH_THROWING visible world 600
+sleep 50
+screenshot nt2_m2_flight.png
+log-client-models
+# back off: in the cabin a grenade can bounce back at the player
+key s down
+sleep 1500
+key s up
+sleep 1000
+screenshot nt2_m2_after.png
+# ---- key X: the normal animation again ----
+timeout 30000
+key x
+expect-log native nade anim: toggle message "Grenade throw animation shown"
+sleep 1500
+screenshot nt2_m2_shown.png
+# the pin pull draws the arms and the grenade in hand, the throw does not (the hand region changes;
+# in the dark cabin by less than in the TAG map: about 6%)
+diff-threshold 16
+expect-diff nt2_m1_pin.png nt2_m1_throw.png 700 420 560 300 3
+expect-diff nt2_m2_pin.png nt2_m2_throw.png 700 420 560 300 3
+quit

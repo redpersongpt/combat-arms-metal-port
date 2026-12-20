@@ -1,0 +1,58 @@
+# The parkour battery (run.sh parkourbattery): TAG on Junk Flea with one knife bot. parkourbattery.py gen
+# puts the battery in place of the BLOCKS line below (from parkourbattery_spots.txt): per raised spot the
+# player walks and jumps onto it himself (find-perch "to" the spot, walk-perch with the keys), then
+# trials with the player on the spot and the bot let go 500..900 away (wait-reach: 30 s to get onto his
+# level within 64 of him); per follow route the player runs the route with the bot let go behind him.
+# bottrack every 100 ms per trial, the bots' trace (CA_BOT_TRACE=1: "native bot nav:" jump lines),
+# a screenshot from the player's view turned onto the bot after each trial that reached him.
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> One Man Army (TAG) -> Junk Flea (the default map)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+click 1120 193
+sleep 1000
+click 490 190
+timeout 300000
+wait-state GS_PLAYING
+expect-objects CAIObject 1 alive
+hold-bots on
+log-physics
+@BLOCKS@
+quit

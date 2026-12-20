@@ -1,0 +1,92 @@
+# Room bot customization and equipment preset round trip on a fresh account.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+log-ui-text
+screenshot room_settings.png
+click-text Rename bot
+sleep 300
+key ctrl down
+key a
+key ctrl up
+type Sparring
+click-text OK
+sleep 500
+click-text Use my outfit
+sleep 500
+click-text Edit: Sparring
+sleep 500
+click 1251 169
+sleep 500
+log-ui-text
+screenshot bot_count.png
+click 1120 211
+sleep 500
+click-text To Lobby
+wait-screen ScreenMapList
+sleep 1000
+click 775 35
+sleep 1500
+screenshot before_inventory.png
+wait-screen ScreenInventory
+sleep 1500
+log-ui-text
+screenshot presets.png
+click-text Save 1
+sleep 500
+click-text OK
+sleep 500
+click-text Black Cap
+sleep 500
+click-text Unequip
+sleep 700
+click-text Save 2
+sleep 500
+click-text OK
+sleep 500
+click-text Set 1
+sleep 1000
+screenshot preset_cap.png
+click-text Set 2
+sleep 1000
+screenshot preset_no_cap.png
+click-text Set 1
+sleep 1000
+expect-log native equipment set: applied all slots
+quit

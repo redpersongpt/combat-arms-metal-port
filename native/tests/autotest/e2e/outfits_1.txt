@@ -1,0 +1,107 @@
+# Bot outfits (One Man Army, 1 vs 8): the client logs every bot's outfit ("native bot outfit: ..."),
+# the server spawns the 8 bots, then, the AI frozen, each bot in turn is held in front of the view
+# (show-ai) for close-ups of what it wears: front, back, head (outfits_<n>_front / _back / _head.png).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 418
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 8
+click 1251 169
+sleep 1000
+click 1120 316
+sleep 1000
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+expect-objects CAIObject 8 8 alive
+log-objects CAIObject
+sleep 3000
+server-trigger TDMGameControl AIFREEZE 1
+sleep 500
+show-ai 0 700 150
+screenshot outfits_0_front.png
+show-ai 0 500 150 150
+screenshot outfits_0_back.png
+show-ai 0 500 75 20
+screenshot outfits_0_head.png
+show-ai 1 700 150
+screenshot outfits_1_front.png
+show-ai 1 500 150 150
+screenshot outfits_1_back.png
+show-ai 1 500 75 20
+screenshot outfits_1_head.png
+show-ai 2 700 150
+screenshot outfits_2_front.png
+show-ai 2 500 150 150
+screenshot outfits_2_back.png
+show-ai 2 500 75 20
+screenshot outfits_2_head.png
+show-ai 3 700 150
+screenshot outfits_3_front.png
+show-ai 3 500 150 150
+screenshot outfits_3_back.png
+show-ai 3 500 75 20
+screenshot outfits_3_head.png
+show-ai 4 700 150
+screenshot outfits_4_front.png
+show-ai 4 500 150 150
+screenshot outfits_4_back.png
+show-ai 4 500 75 20
+screenshot outfits_4_head.png
+show-ai 5 700 150
+screenshot outfits_5_front.png
+show-ai 5 500 150 150
+screenshot outfits_5_back.png
+show-ai 5 500 75 20
+screenshot outfits_5_head.png
+show-ai 6 700 150
+screenshot outfits_6_front.png
+show-ai 6 500 150 150
+screenshot outfits_6_back.png
+show-ai 6 500 75 20
+screenshot outfits_6_head.png
+show-ai 7 700 150
+screenshot outfits_7_front.png
+show-ai 7 500 150 150
+screenshot outfits_7_back.png
+show-ai 7 500 75 20
+screenshot outfits_7_head.png
+server-trigger TDMGameControl AIFREEZE 0
+sleep 3000
+log-objects CAIObject
+quit

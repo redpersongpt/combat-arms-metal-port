@@ -1,0 +1,70 @@
+# M5 part (PLAN_1TO1.md 2.16: "... lobby -> second match -> Cmd+Q, exit code 0"): M3's path into
+# Fireteam / Cabin Fever, then Esc -> Return To Lobby -> Yes (CL_SINGLE_PLAY_END) -> the waiting
+# room -> Start again: the in-process server loads the world a second time (Object.dylib's module
+# state, B28) -> Cmd+Q in the second match. Run with tests/autotest/e2e/run.sh m5.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 6000
+# EXIT Menu -> Return To Lobby -> "you will not be eligible to receive reward items ..." -> Yes
+key escape
+sleep 1500
+screenshot m5_exit_menu.png
+click 640 379
+sleep 2000
+screenshot m5_exit_confirm.png
+click 593 479
+wait-screen ScreenWaitingRoom
+sleep 5000
+screenshot m5_back_in_room.png
+# second match
+click 490 190
+expect-log ServerAppMessageFn nCurMap : 18, nMode : 18
+expect-log Loaded world: WORLDS.CabinFever\.dat
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 6000
+screenshot m5_second_match.png
+quit cmd-q

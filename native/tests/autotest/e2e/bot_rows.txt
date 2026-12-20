@@ -1,0 +1,85 @@
+# After local_customization, use the same account/state and data. Select and rename bot rows 2/3/8, right-click, then start the match.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army (TAG)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+log-ui-text
+screenshot room_settings.png
+click-text Bot 2
+sleep 80
+click-text Bot 2
+sleep 400
+click-text Rename bot
+sleep 300
+key ctrl down
+key a
+key ctrl up
+type Enemy2
+click-text OK
+sleep 400
+click-text Enemy2
+sleep 400
+click-text Bot 3
+sleep 80
+click-text Bot 3
+sleep 400
+click-text Rename bot
+sleep 300
+key ctrl down
+key a
+key ctrl up
+type Enemy3
+click-text OK
+sleep 400
+click-text Enemy3
+sleep 400
+click-text Bot 8
+sleep 80
+click-text Bot 8
+sleep 400
+click-text Rename bot
+sleep 300
+key ctrl down
+key a
+key ctrl up
+type Enemy8
+click-text OK
+sleep 400
+click-text Enemy8
+sleep 400
+click 650 339 right
+sleep 500
+log-ui-text
+screenshot bot_rows_fixed.png
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+expect-objects CAIObject 8 8 alive
+sleep 1000
+quit

@@ -1,0 +1,26 @@
+# Infected Ship, HARD: its rounds alternate waves and timed "adventure" rounds (the player has to
+# reach the next deck) under InfectedShipMissionMgr, which fires the GMS's PreEndTrigger_2
+# End_Complete at the end: PLAYCINEMA InfectedShipMove1 (Infected_Ship_good.bik), MISSIONCOMPLETE
+# 21 s later. The world's own trigger object, sent here directly (the rounds are not played); then
+# the result screen. (PreEndTrigger_5 End_Fail, the lost ship, plays Infected_Ship_bad.bik and sends
+# MISSIONFAIL 1 10 s later: a second ending, so not in the same run.)
+# The lobby server marks a single play won in less than 180 s as abuse (E_GR_TIME_LOBBYSERVER_ERROR:
+# the result screen's Invalidation box, "All base reward is forfeited"); the waves are fought for
+# 120 s more first (aim-ai; round 1's 100 s timer then starts the adventure round, whose 120 s are
+# not used up before the end trigger), so the mission ends after about 3.5 minutes of play.
+timeout 180000
+aim-ai 120000 fire stick watch RechagableItem watch CGrenade
+timeout 60000
+server-trigger End_Complete unlock
+server-trigger End_Complete trigger
+expect-log binkw32: .*Infected_Ship_good\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+sleep 8000
+screenshot @MAP@_cinema2.png
+timeout 240000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

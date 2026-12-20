@@ -1,0 +1,21 @@
+# Outpost 31 (SnowStorm), HARD: the waves run for 100 s (kill-waves: the first rounds, the HUD's
+# counter logged). The rounds end in a room the player leaves by the elevator (Activate_Elevator
+# sends "msg BOSS_Start trigger"), and the boss's death sends "msg Ending_Controller Trigger". Both
+# are the world's own trigger objects, sent here directly (the remaining rounds and the boss fight
+# are not played): BOSS_Start (AIFREEZE, the in-engine boss cut: camera0 at Cut_Camera_Boss01 / 02),
+# then Ending_Controller (MISSIONCOMPLETE 3 s later), the result screen. No Bink movie.
+kill-waves 100000
+timeout 60000
+server-trigger BOSS_Start trigger
+sleep 4000
+screenshot @MAP@_cinema1.png
+sleep 4000
+screenshot @MAP@_cinema2.png
+sleep 8000
+server-trigger Ending_Controller trigger
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

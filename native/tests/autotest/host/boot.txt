@@ -1,0 +1,10 @@
+# Boot with the real CShell.dylib up to the first screen (B5): PostInitializeResources has run
+# OnRenderInit + SwitchToScreen(SCREEN_ID_MAIN). Needs a CShell whose InitializeResources succeeds
+# (K1 Final_BR data keys + the ButeMgr path fix, PLAN_1TO1.md B3/B4).
+#   CA_GAME_DIR=<clone> build/bin/CombatArms -rez Engine.REZ -rez Game -offscreen -autotest tests/autotest/host/boot.txt
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_MAIN
+wait 30
+screenshot boot_main.png
+quit

@@ -1,0 +1,67 @@
+# M3 (PLAN_1TO1.md 2.16): M2's path to the Game Lobby, then Create Room -> Single Player (Play Alone)
+# -> Fireteam (GAMEROOM Mode18 SCOP) -> Cabin Fever (Map18) -> OK -> waiting room -> Start: the lobby
+# answers CL_SINGLE_PLAY_START, the client sends SERVERSHELL_SINGLEPLAY_SETWORLD to its in-process
+# server, which loads WORLDS\CabinFever.dat; the client loads the world and the player spawns.
+# Run with tests/autotest/e2e/run.sh m3.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room
+click 636 121
+sleep 2000
+screenshot m3_create_room.png
+# Single Player (Play Alone)
+click 738 282
+sleep 1000
+# Mode -> Fireteam
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+# Map -> Cabin Fever
+click 783 366
+sleep 1000
+screenshot m3_map_list.png
+click-text Cabin Fever
+sleep 1000
+screenshot m3_room_settings.png
+# OK
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+screenshot m3_waiting_room.png
+# Start (F5)
+click 490 190
+expect-log ServerAppMessageFn nCurMap : 18, nMode : 18
+expect-log Loaded world: WORLDS.CabinFever\.dat
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+sleep 3000
+screenshot m3_cabinfever.png
+# Cmd+Q in the game: WM_SYSCOMMAND(SC_CLOSE) -> WM_CLOSE -> shutdown; the process must exit with 0
+# (it aborted with "mutex lock failed" before the winsock globals outlived the static destructors)
+quit cmd-q

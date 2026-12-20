@@ -1,0 +1,20 @@
+# Cabin Fever, EXTREME: the 20 waves run to their end (kill-waves); the 20th KillCount event fires
+# "msg Ending_Controller_Extreme trigger": PLAYCINEMA CabinFeverMove1..3 (CabinFever_Ending01..03.bik),
+# MISSIONCOMPLETE 15 s later, the result screen.
+timeout 60000
+kill-waves 2400000 until-log binkw32: .*CabinFever_Ending01\.bik|OBJECTPLAY -> OBJECTPREEND
+expect-log binkw32: .*CabinFever_Ending01\.bik: 1280x720
+sleep 1500
+screenshot @MAP@_cinema1.png
+expect-log binkw32: .*CabinFever_Ending02\.bik: 1280x720
+sleep 2500
+screenshot @MAP@_cinema2.png
+expect-log binkw32: .*CabinFever_Ending03\.bik: 1280x720
+sleep 3000
+screenshot @MAP@_cinema3.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

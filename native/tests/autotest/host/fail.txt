@@ -1,0 +1,4 @@
+# Must fail (exit code 101): a log line that never comes.
+timeout 1500
+expect-log ^this line is never printed$
+quit

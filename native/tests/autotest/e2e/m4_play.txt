@@ -1,0 +1,117 @@
+# M4 direction (PLAN_1TO1.md 2.16): M3's path into Fireteam / Cabin Fever, then play: walk forward
+# (W), fire (left button), turn (relative mouse motion), walk back (S) and stay until the first AI
+# wave attacks. Every step is checked on the screenshots (expect-diff / expect-color below): the
+# world moved after W, the ammo counter went down after firing, the view and the minimap heading
+# turned after 'look', the wave counter, AI markers and the HP the AI took after the wait.
+# Run with tests/autotest/e2e/run.sh m4.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+# the mission title fades out
+sleep 6000
+screenshot m4_spawn.png
+# The game has to react to the input: each step compares a HUD or world rectangle of two
+# screenshots (expect-diff: share of changed pixels). Rectangles (1280x800): the world above the
+# weapon 0 100 1000 330, the minimap 1022 5 232 192, the ammo counter 1135 770 55 30, the HP
+# 120 752 55 26, the wave digit of "0/15" 762 36 12 14. diff-threshold 24 for the dark 3D scene,
+# 48 for HUD text over it (the scene behind the ammo counter shows through).
+# Negative control: one second without input changes none of them.
+sleep 1000
+screenshot m4_still.png
+diff-threshold 24
+expect-diff m4_spawn.png m4_still.png 0 100 1000 330 0 1
+diff-threshold 48
+expect-diff m4_spawn.png m4_still.png 1022 5 232 192 0 1
+expect-diff m4_spawn.png m4_still.png 1135 770 55 30 0 1
+expect-diff m4_spawn.png m4_still.png 120 752 55 26 0 1
+expect-diff m4_spawn.png m4_still.png 762 36 12 14 0 1
+# walk forward to the wall (W): the world comes closer, the ammo counter stays. The view is checked
+# while W is held (m4_walk_mid) and after it was let go (m4_walk): a walk that never started fails
+# the first check, one the server took back (the player put back where he stood) the second.
+key w down
+sleep 700
+screenshot m4_walk_mid.png
+sleep 800
+key w up
+sleep 300
+screenshot m4_walk.png
+diff-threshold 24
+expect-diff m4_still.png m4_walk_mid.png 0 100 1000 330 8
+expect-diff m4_still.png m4_walk.png 0 100 1000 330 8
+diff-threshold 48
+expect-diff m4_still.png m4_walk.png 1135 770 55 30 0 1
+# fire a short burst at it (left button): the ammo counter goes down from 030
+mousedown 640 400
+sleep 600
+mouseup 640 400
+sleep 500
+screenshot m4_fire.png
+expect-diff m4_walk.png m4_fire.png 1135 770 55 30 6
+# turn right (relative mouse motion, DirectInput deltas): another view, the minimap's heading turns
+look 200 0
+sleep 100
+look 200 0
+sleep 100
+look 200 0
+sleep 1000
+screenshot m4_turn.png
+diff-threshold 24
+expect-diff m4_fire.png m4_turn.png 0 100 1000 330 20
+diff-threshold 48
+expect-diff m4_fire.png m4_turn.png 1022 5 232 192 1
+# turn back, walk back (S) to the spawn point and wait for the first wave (the AI comes in
+# through the windows): the wave counter goes to 1/15, AI markers (yellow) are on the minimap and
+# the AI's hits take HP
+look -600 0
+sleep 300
+key s down
+sleep 1500
+key s up
+sleep 55000
+screenshot m4_ai.png
+expect-diff m4_spawn.png m4_ai.png 762 36 12 14 5
+expect-color m4_ai.png 1022 5 232 192 f0f000 40 20
+expect-diff m4_spawn.png m4_ai.png 120 752 55 26 5
+quit

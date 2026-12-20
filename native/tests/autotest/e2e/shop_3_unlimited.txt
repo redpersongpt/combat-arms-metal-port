@@ -1,0 +1,54 @@
+# shop_3_unlimited.txt - WP-LSHOP end-to-end, part 3 (shop_run.sh): the state of part 1 with 300
+# more rented items (shop_grow_inventory.py), inventory = unlimited. The client gets 250 items in
+# CLR_CharItem and the rest as LC_IvenItemSupply; the counter shows them all (no "/250" with
+# CA_UNLIMITED_INVENTORY=1) and a GP rental still goes through above 250 items.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 775 35
+wait-screen ScreenInventory
+sleep 5000
+screenshot shop_12_unlimited_inventory.png
+# Shop > Rental, Weapon > All: the first weapon (not rented ones sort first) -> Rent -> OK
+click 905 35
+wait-screen ScreenGunSmith
+sleep 3000
+click 1005 215
+sleep 4000
+click 740 173
+sleep 1500
+move 760 273
+sleep 1500
+click 925 208
+sleep 3000
+click 850 240
+sleep 1500
+click 1200 115
+sleep 2500
+click 590 551
+sleep 3000
+screenshot shop_13_unlimited_rented.png
+# "Rental Successful" OK -> "equip now?" Inventory
+click 650 480
+sleep 2500
+click 706 480
+sleep 2500
+click 775 35
+wait-screen ScreenInventory
+sleep 5000
+screenshot shop_14_unlimited_after.png

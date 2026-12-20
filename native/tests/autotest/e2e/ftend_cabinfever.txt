@@ -1,0 +1,87 @@
+# Fireteam mission end, the real path (no server-cinema): Cabin Fever on EXTREME, played through.
+# The player (aim-ai: look deltas + the left button; "collect": walks over the ammo / medikit drops
+# between the waves) kills every wave; each KillCount event (CCooperativeMissionMgr::SetSpawnTable
+# gives it the round's AI count) sends "NextRound", HEALINPART refills ammo and health; the 20th
+# fires "msg Ending_Controller_Extreme trigger" (CabinFever.dat): AIFREEZE, "msg Level03GameControl
+# (PLAYCINEMA CabinFeverMove1)", "delay 3.2 (... CabinFeverMove2)", "delay 7.37 (... CabinFeverMove3)",
+# SHOWHUD 0 and 15 s later MISSIONCOMPLETE 1 -> TDMGameControl::HandlePlayCinema -> MID_PLAYVIDEO_MSG
+# -> CShell plays CabinFever_Ending01..03.bik (ClientButes [Cinema]); then the result screen.
+# The movies come from the world's own trigger: this script sends nothing to the server.
+# Run with tests/autotest/e2e/run.sh ftend (about 30-40 minutes).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player -> Fireteam -> Cabin Fever -> Difficulty EXTREME
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click-text Fireteam
+sleep 1000
+click 783 366
+sleep 1000
+click-text Cabin Fever
+sleep 1000
+click 783 392
+sleep 1000
+click-text EXTREME
+sleep 1000
+screenshot ftend_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 4000
+click 490 190
+expect-log COOP STATE : GAMESTART
+expect-log CBAPlayerObj::Respawn : MacSoldier
+wait-state GS_PLAYING
+sleep 6000
+screenshot ftend_spawn.png
+# play: until the first ending movie opens, or the mission ends without it (the player died)
+aim-ai 2700000 fire watch CGrenade collect RechagableItem until-log binkw32: .*CabinFever_Ending01\.bik|OBJECTPLAY -> OBJECTPREEND
+timeout 60000
+expect-log binkw32: .*CabinFever_Ending01\.bik: 1280x720, 97 frames .*BIKi
+sleep 1500
+screenshot ftend_ending01.png
+expect-log binkw32: .*CabinFever_Ending02\.bik: 1280x720, 132 frames .*BIKi
+sleep 2500
+screenshot ftend_ending02.png
+expect-log binkw32: .*CabinFever_Ending03\.bik: 1280x720, 168 frames .*BIKi
+sleep 3000
+screenshot ftend_ending03.png
+# MISSIONCOMPLETE 1 (15 s after the trigger): the mission ends, the result screen
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot ftend_result.png
+diff-threshold 24
+expect-diff ftend_spawn.png ftend_ending01.png 0 100 1280 600 30
+expect-diff ftend_ending01.png ftend_ending02.png 0 100 1280 600 30
+expect-diff ftend_ending02.png ftend_ending03.png 0 100 1280 600 30
+quit

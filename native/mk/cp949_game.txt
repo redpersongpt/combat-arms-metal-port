@@ -1,0 +1,10 @@
+GAME/ClientShellDLL/ClientShellShared/CharacterFX.cpp
+GAME/ClientShellDLL/ClientShellShared/DailyAttendanceEventMGR.cpp
+GAME/ClientShellDLL/ClientShellShared/PlayerMgr.cpp
+GAME/ClientShellDLL/ClientShellShared/XMLDailyAttendance.cpp
+GAME/ClientShellDLL/CombatArms/InvenCharacterModel.cpp
+GAME/ClientShellDLL/CombatArms/ScreenXMLMessenger.cpp
+GAME/ObjectDLL/CombatArms/CBAGameServerShell.cpp
+GAME/ObjectDLL/ObjectShared/Attachments.cpp
+GAME/Shared/StringListButeMgr.cpp
+GAME/Libs/GUIControls/whitefilter_BR.dat

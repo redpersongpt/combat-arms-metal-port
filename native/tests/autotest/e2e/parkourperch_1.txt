@@ -1,0 +1,100 @@
+# The user's goal (a): the player stands on a container top on Junk Flea that only jumps get onto, the
+# TAG bot (knife only) has to climb up after him. TAG on Junk Flea with one bot; the bot is held on the
+# open ground while the player goes onto the perch (run.sh PK_PERCH: a box top 107 above the ground,
+# or find-perch: a floor @HEIGHT@ above the ground that needs jumps of 30..@MAXJUMP@ and is the top of a
+# box or a container, a floor 60 lower within eight cells on every side), then the bot is let go.
+# bottrack every 100 ms (the bot's y over time), the bot's own trace (CA_BOT_TRACE=1: bottrace.csv,
+# "native bot nav:" jump lines), screenshots from the player's view while he turns onto the bot,
+# expect-near when the bot is within 55 of him (on his level: the distance is three-dimensional).
+timeout 300000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> One Man Army (TAG) -> Junk Flea (the default map)
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+click 1251 169
+sleep 1000
+click 1120 193
+sleep 1000
+click 490 190
+timeout 300000
+wait-state GS_PLAYING
+expect-objects CAIObject 1 alive
+place bot @BOTX@ @BOTY@ @BOTZ@
+hold-bots on
+place player -140 52 -332
+sleep 2000
+@FINDPERCH@
+place player @PERCH@
+sleep 2500
+log-objects CAIObject
+screenshot perch_0_player_on_top.png
+bottrack start perch_track.csv 100 player-only
+log perch-release
+hold-bots off
+aim-ai 1500
+screenshot perch_1.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_2.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_3.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_4.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_5.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_6.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_7.png
+log-objects CAIObject
+aim-ai 1500
+screenshot perch_8.png
+log-objects CAIObject
+timeout 60000
+expect-near CAIObject 55
+log perch-reached
+screenshot perch_9_reached.png
+log-objects CAIObject
+sleep 1000
+screenshot perch_10.png
+bottrack stop perch
+quit

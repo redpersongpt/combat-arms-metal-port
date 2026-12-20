@@ -1,0 +1,60 @@
+# Against the saved account/data from local_customization: reload both presets, then 8 customized TAG bots.
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+click 775 35
+wait-screen ScreenInventory
+sleep 4000
+click-text Set 1
+sleep 1000
+screenshot restored_cap.png
+click-text Set 2
+sleep 1000
+screenshot restored_no_cap.png
+click-text Set 1
+sleep 1000
+screenshot restored_again.png
+click 640 35
+wait-screen ScreenMapList
+sleep 1000
+
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 362
+sleep 1000
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+log-ui-text
+screenshot room_settings.png
+click 490 190
+timeout 180000
+wait-state GS_PLAYING
+sleep 5000
+expect-objects CAIObject 8 8 alive
+expect-log native bot preference: slot=0 custom=1 clan=none
+log-objects CAIObject
+key tab down
+sleep 600
+screenshot customized_bots.png
+key tab up
+quit

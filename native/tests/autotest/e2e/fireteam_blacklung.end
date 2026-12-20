@@ -1,0 +1,37 @@
+# Black Lung, EXTREME (its start trigger sets NormalGameCheck 0, HardGameCheck 0: the normal and
+# the hard rounds end in a cinematic each, the mission in the extreme one). Round 5 is an objective
+# round (keep the generator running, Gene_Activate, against Gene_Timer; then the control center), so
+# the waves only run for 100 s (kill-waves: the first rounds, the HUD's counter is logged), then the
+# world's own cinematic triggers are sent directly, as KillCount and the exit door send them:
+# Cinematic_Normal (PLAYCINEMA MineShaftMove1, 7 s later MineShaftMove2: 1_1move.bik, 1_2Move.bik),
+# Cinematic_Hard (MineShaftMove3, 2_move.bik), Cinematic_ExtremeEnd (MineShaftMove4, 3_move.bik,
+# MISSIONCOMPLETE 8.5 s later), then the result screen.
+kill-waves 100000
+timeout 60000
+server-trigger Cinematic_Normal unlock
+server-trigger Cinematic_Normal trigger
+expect-log binkw32: .*1_1move\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema1.png
+expect-log binkw32: .*1_2[Mm]ove\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema2.png
+# (held at its last frame until the next one starts: PLAYBACK_PAUSEATLASTFRAME)
+sleep 15000
+server-trigger Cinematic_Hard unlock
+server-trigger Cinematic_Hard trigger
+expect-log binkw32: .*2_move\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema3.png
+sleep 15000
+server-trigger Cinematic_ExtremeEnd unlock
+server-trigger Cinematic_ExtremeEnd trigger
+expect-log binkw32: .*3_move\.bik: [0-9]+x
+sleep 2500
+screenshot @MAP@_cinema4.png
+timeout 180000
+expect-log COOP STAT : OBJECTPLAY -> OBJECTPREEND
+wait-screen RESULT
+sleep 3000
+screenshot @MAP@_result.png
+quit

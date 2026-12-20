@@ -1,0 +1,78 @@
+# PERF OMA (development): frame times of One Man Army with 8 bots on Two Towers, a map without AI
+# volumes (the bots walk with native_bot_navigation.h's A* over collision-tested ground). M2's path
+# into the Game Lobby, Create Room -> Single Player -> One Man Army -> Two Towers -> 1 vs 8, then
+# frameprof windows (host_frameprof.cpp):
+#   omaidle   15 s: the bots spread out and hunt (each other and the player)
+#   omafight  15 s: the player turns onto the nearest bot and fires (aim-ai)
+# Run with tests/autotest/e2e/run.sh perfoma (perfhdoma: the same at 1728x1117 full screen).
+timeout 120000
+expect-log LithTech initialized
+wait-screen SCREEN_ID_LOGIN
+sleep 1500
+click 655 578
+type admin
+click 878 562
+wait-screen ScreenNickName
+sleep 3000
+click 1110 216
+sleep 300
+type MacSoldier
+sleep 500
+click 1010 252
+sleep 2000
+click 960 690
+wait-screen ScreenServerSelect
+sleep 4000
+click 637 571
+sleep 1000
+click 112 160
+sleep 500
+click 141 187
+sleep 500
+click 371 617
+wait-screen ScreenMapList
+sleep 3000
+# Create Room -> Single Player (Play Alone) -> Mode: One Man Army -> Map: Two Towers
+click 636 121
+sleep 2000
+click 738 282
+sleep 1000
+click 783 340
+sleep 1000
+click 606 418
+sleep 1000
+click 783 366
+sleep 1000
+move 665 511
+# (to the end of the list: Two Towers is then the 5th row from the bottom at any resolution)
+wheel -60
+sleep 1000
+click 600 611
+sleep 1000
+screenshot perfoma_room_popup.png
+click 589 535
+wait-screen ScreenWaitingRoom
+sleep 3500
+# Player(s): 1 vs 8
+click 1251 169
+sleep 1000
+click 1120 317
+sleep 1000
+screenshot perfoma_waiting_room.png
+click 490 190
+timeout 180000
+expect-log Loaded world: Worlds2.TwoTowers\.dat
+wait-state GS_PLAYING
+sleep 8000
+screenshot perfoma_spawn.png
+log-objects CAIObject
+frameprof start perfoma_idle.csv 8 1000
+sleep 15000
+frameprof stop omaidle
+log-objects CAIObject
+frameprof start perfoma_fight.csv 8 1000
+aim-ai 15000 fire
+frameprof stop omafight
+log-objects CAIObject
+screenshot perfoma_end.png
+quit
